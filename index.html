@@ -1,0 +1,3591 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f3f4ed">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="一份可执行的亲密关系行动笔记：分清偏好层与结构层，拓宽认识渠道，练习对话、邀约、观察与复盘。">
+  <meta property="og:title" content="从认识到相处 · 亲密关系行动笔记">
+  <meta property="og:description" content="把“感觉”换成可观察的行为，把“聊不下去”拆成四项能练的动作。">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://jferryj.github.io/relational-action-notes/">
+  <link rel="canonical" href="https://jferryj.github.io/relational-action-notes/">
+  <title>从认识到相处 · 亲密关系行动笔记</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%2311281c'/%3E%3Crect x='12' y='16' width='34' height='12' fill='%23e1f284'/%3E%3Crect x='20' y='36' width='32' height='12' fill='%23f15a34'/%3E%3C/svg%3E">
+  <style>
+:root {
+  --paper: #f3f4ed;
+  --paper-rail: #e9ede3;
+  --paper-card: #fdfdf8;
+  --ink: #11281c;
+  --ink-soft: #3e5548;
+  --ink-mute: #56695c;
+  --line: #c7d0c3;
+  --line-strong: #96a594;
+  --coral: #f15a34;
+  --coral-deep: #a8361d;
+  --lime: #e1f284;
+  --blue: #214bd3;
+  --blue-wash: #dfe9f6;
+  --white: #fffef9;
+  --dark: #14372a;
+  --sidebar-w: 290px;
+  --content-w: 1220px;
+  --page-pad: clamp(20px, 4.4vw, 62px);
+  --font-serif: "Songti SC", "STSong", "Noto Serif CJK SC", "Noto Serif SC", "Source Han Serif SC", "SimSun", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Avenir Next", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --font-num: Georgia, "Times New Roman", "Songti SC", serif;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 82px;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+body.nav-open {
+  overflow: hidden;
+}
+
+::selection {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: .18em;
+}
+
+a:hover {
+  color: var(--coral-deep);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:where(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 4px;
+}
+
+:where(.chapter, .drill):focus {
+  outline: none;
+}
+
+:where(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol,
+blockquote,
+figure {
+  margin-top: 0;
+}
+
+svg {
+  display: block;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  top: 10px;
+  left: 10px;
+  z-index: 200;
+  padding: 10px 16px;
+  background: var(--ink);
+  color: var(--paper-card);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-180%);
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.reading-progress {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 4px;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.reading-progress span {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--coral);
+}
+
+/* ---------- Side rail ---------- */
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 70;
+  display: flex;
+  width: var(--sidebar-w);
+  flex-direction: column;
+  gap: 16px;
+  padding: 29px 22px 22px 28px;
+  background: var(--paper-rail);
+  border-right: 1px solid var(--line);
+}
+
+.sidebar-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.brand:hover {
+  color: var(--ink);
+}
+
+.brand-mark {
+  display: flex;
+  flex: 0 0 auto;
+  width: 31px;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.brand-mark i {
+  display: block;
+  height: 12px;
+  background: var(--lime);
+  border: 1.5px solid var(--ink);
+}
+
+.brand-mark i:last-child {
+  background: var(--ink);
+  transform: translateX(6px);
+}
+
+.brand-copy {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.22;
+}
+
+.brand-copy strong {
+  font-family: var(--font-serif);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: .03em;
+}
+
+.brand-copy small {
+  margin-top: 5px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+.icon-button {
+  display: grid;
+  width: 38px;
+  height: 38px;
+  flex: 0 0 auto;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+}
+
+.side-close {
+  display: none;
+}
+
+.toc {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -8px 0 0;
+  padding-right: 8px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
+}
+
+.toc-label {
+  margin: 0 0 9px 10px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .22em;
+}
+
+.toc-link {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  align-items: baseline;
+  column-gap: 8px;
+  padding: 8px 10px 8px 8px;
+  border-left: 2px solid transparent;
+  border-radius: 0 3px 3px 0;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.45;
+  text-decoration: none;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.toc-link .toc-no {
+  color: var(--ink-mute);
+  font-family: var(--font-num);
+  font-size: 12px;
+  letter-spacing: .03em;
+}
+
+.toc-link:hover {
+  background: rgba(255, 255, 255, .5);
+  color: var(--ink);
+}
+
+.toc-link.is-active {
+  border-left-color: var(--coral);
+  background: var(--paper);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toc-link.is-active .toc-no {
+  color: var(--coral-deep);
+}
+
+.toc-subnav {
+  margin: 0 0 5px 31px;
+  border-left: 1px solid var(--line);
+}
+
+.toc-link--sub {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px 5px 12px;
+  border: 0;
+  border-radius: 0;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.toc-link--sub::after {
+  display: block;
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  flex: 0 0 auto;
+  border: 1px solid var(--line-strong);
+  border-radius: 50%;
+  content: "";
+}
+
+.toc-link--sub.is-current {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.toc-link--sub.is-drill-done::after {
+  border-color: var(--coral);
+  background: var(--coral);
+}
+
+.side-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.side-meter-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--ink-soft);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .06em;
+}
+
+.side-meter-row strong {
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.side-segments {
+  display: flex;
+  gap: 5px;
+  margin-top: 8px;
+}
+
+.side-segments i {
+  display: block;
+  height: 4px;
+  flex: 1;
+  background: var(--line);
+  transition: background-color .2s ease;
+}
+
+.side-segments i.is-done {
+  background: var(--coral);
+}
+
+.side-progress {
+  height: 3px;
+  margin-top: 8px;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.side-progress i {
+  display: block;
+  width: 0;
+  height: 100%;
+  background: var(--ink);
+}
+
+.nav-scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: rgba(8, 20, 14, .48);
+  opacity: 0;
+  pointer-events: none;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s ease;
+}
+
+/* ---------- Page + top bar ---------- */
+
+.page {
+  min-width: 0;
+  margin-left: var(--sidebar-w);
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--line);
+  background: rgba(243, 244, 237, .9);
+  -webkit-backdrop-filter: blur(16px) saturate(1.1);
+  backdrop-filter: blur(16px) saturate(1.1);
+}
+
+.topbar-inner {
+  display: flex;
+  width: 100%;
+  max-width: var(--content-w);
+  height: 62px;
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+  align-items: center;
+  gap: 16px;
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 10px 8px 6px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: var(--paper-card);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.menu-button svg {
+  width: 20px;
+  height: 20px;
+}
+
+.now-reading {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.now-prefix {
+  color: var(--ink-mute);
+  font-size: 11px;
+  letter-spacing: .1em;
+}
+
+.now-reading strong {
+  overflow: hidden;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+}
+
+.top-actions {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 2px;
+}
+
+.top-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 3px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.top-action:hover {
+  background: rgba(255, 255, 255, .62);
+  color: var(--ink);
+}
+
+.top-action svg {
+  width: 17px;
+  height: 17px;
+}
+
+.hero,
+.scope-note,
+.chapter,
+.footer-inner {
+  width: 100%;
+  max-width: var(--content-w);
+  margin-inline: auto;
+  padding-inline: var(--page-pad);
+}
+
+/* ---------- Hero ---------- */
+
+.hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
+  align-items: center;
+  overflow: clip;
+  column-gap: clamp(34px, 4vw, 60px);
+  min-height: calc(100svh - 62px);
+  padding-top: clamp(46px, 5vw, 76px);
+  padding-bottom: clamp(58px, 6vw, 88px);
+}
+
+.hero-copy,
+.hero-visual {
+  min-width: 0;
+  animation: hero-rise .8s var(--ease) both;
+}
+
+.hero-visual {
+  animation-delay: .14s;
+}
+
+@keyframes hero-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-kicker {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 21px;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .16em;
+}
+
+.kicker-bar {
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--coral);
+}
+
+.hero h1 {
+  margin: 0 0 15px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(62px, 7.1vw, 104px);
+  font-weight: 900;
+  line-height: .99;
+  letter-spacing: -.055em;
+}
+
+.hero-emphasis {
+  font-style: normal;
+}
+
+.hero-period {
+  color: var(--coral);
+}
+
+.hero-deck {
+  margin: 0 0 19px;
+  font-family: var(--font-serif);
+  font-size: clamp(23px, 2.3vw, 31px);
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .015em;
+}
+
+.hero-lead {
+  max-width: 35em;
+  margin: 0 0 27px;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+  line-height: 1.86;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  margin-bottom: 35px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  border-radius: 2px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-decoration: none;
+  transition: transform .16s ease, background-color .16s ease, color .16s ease, box-shadow .16s ease;
+}
+
+.button--primary {
+  padding: 12px 21px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper-card);
+}
+
+.button--primary:hover {
+  background: var(--coral);
+  color: var(--ink);
+  box-shadow: 4px 4px 0 var(--ink);
+  transform: translate(-2px, -2px);
+}
+
+.button--text {
+  padding: 8px 0 5px;
+  border-bottom: 2px solid var(--coral);
+  border-radius: 0;
+  color: var(--ink);
+}
+
+.button--text:hover {
+  color: var(--coral-deep);
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px 27px;
+  margin: 0;
+  padding-top: 15px;
+  border-top: 1px solid var(--line);
+}
+
+.hero-facts div {
+  min-width: 0;
+}
+
+.hero-facts dt {
+  margin-bottom: 1px;
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1.5;
+}
+
+.hero-facts dd {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 15.5px;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.hero-visual {
+  position: relative;
+  z-index: 1;
+  isolation: isolate;
+  padding: 21px 7px 0;
+}
+
+.hero-visual::before {
+  position: absolute;
+  z-index: -1;
+  top: -8px;
+  right: -8%;
+  width: min(74%, 350px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--coral);
+  content: "";
+}
+
+.pair-cards {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.pair-card {
+  display: flex;
+  width: calc(50% - 7px);
+  min-width: 0;
+  min-height: clamp(228px, 25vw, 318px);
+  flex-direction: column;
+  padding: clamp(15px, 1.55vw, 22px);
+  border: 2px solid var(--ink);
+  border-radius: 2px;
+}
+
+.pair-card--pref {
+  background: var(--lime);
+  box-shadow: 8px 8px 0 var(--ink);
+  transform: rotate(-2.4deg);
+}
+
+.pair-card--struct {
+  margin-top: 24px;
+  background: var(--dark);
+  box-shadow: 8px 8px 0 var(--coral);
+  color: var(--paper-card);
+  transform: rotate(2deg);
+}
+
+.pair-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: .1em;
+}
+
+.pair-marker {
+  display: block;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.pair-card--struct .pair-marker {
+  background: var(--lime);
+}
+
+.pair-big {
+  display: block;
+  margin-block: auto;
+  padding: 25px 0 21px;
+  font-family: var(--font-serif);
+  font-size: clamp(32px, 3.6vw, 50px);
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -.055em;
+}
+
+.pair-key {
+  display: block;
+  padding-top: 11px;
+  border-top: 1px solid currentColor;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: .06em;
+  opacity: .78;
+}
+
+.pair-caption {
+  margin: 37px 0 0;
+  color: var(--ink-soft);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: right;
+}
+
+.pair-caption strong {
+  padding-bottom: 2px;
+  border-bottom: 2px solid var(--coral);
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ---------- Reading scope ---------- */
+
+.scope-note {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  gap: 22px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 14px;
+  line-height: 1.85;
+}
+
+.scope-tag {
+  padding-top: .18em;
+  color: var(--coral-deep);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .13em;
+}
+
+.scope-copy p {
+  max-width: 78em;
+  margin-bottom: .5em;
+}
+
+.scope-copy p:last-child {
+  margin-bottom: 0;
+}
+
+/* ---------- Chapters ---------- */
+
+.chapter {
+  --chapter-pt: clamp(66px, 7vw, 102px);
+  padding-top: var(--chapter-pt);
+  padding-bottom: clamp(20px, 3vw, 40px);
+  scroll-margin-top: calc(-1 * var(--chapter-pt));
+}
+
+.chapter-head {
+  display: grid;
+  grid-template-columns: clamp(76px, 8vw, 108px) minmax(0, 1fr);
+  column-gap: clamp(16px, 2vw, 28px);
+  align-items: start;
+  margin-bottom: clamp(30px, 4vw, 48px);
+  padding-top: 24px;
+  border-top: 2px solid var(--ink);
+}
+
+.chapter-num {
+  display: block;
+  color: var(--coral);
+  font-family: var(--font-num);
+  font-size: clamp(58px, 6.5vw, 92px);
+  font-weight: 400;
+  line-height: .8;
+  letter-spacing: -.075em;
+}
+
+.chapter-num--word {
+  font-family: var(--font-serif);
+  font-size: clamp(46px, 5vw, 68px);
+  font-weight: 900;
+  line-height: .95;
+  letter-spacing: 0;
+}
+
+.chapter-title {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 4.2vw, 54px);
+  font-weight: 900;
+  line-height: 1.13;
+  letter-spacing: -.035em;
+}
+
+.chapter-kicker {
+  display: block;
+  margin-bottom: .15em;
+  color: var(--ink-soft);
+  font-size: .49em;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0;
+}
+
+.chapter-focus {
+  display: block;
+}
+
+.chapter-aside {
+  display: block;
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: .01em;
+}
+
+.chapter-body > p,
+.chapter-body > ul,
+.chapter-body > ol {
+  max-width: 760px;
+}
+
+.chapter-body > p:first-child {
+  max-width: 800px;
+  margin-bottom: 1em;
+  font-family: var(--font-serif);
+  font-size: clamp(19px, 1.6vw, 22px);
+  font-weight: 600;
+  line-height: 1.83;
+  letter-spacing: -.01em;
+}
+
+.chapter-body p,
+.drill p {
+  margin-bottom: 1.09em;
+}
+
+.chapter-body p {
+  max-width: 760px;
+}
+
+.chapter-body strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.chapter-body h3 {
+  max-width: 860px;
+  margin: 42px 0 16px;
+  color: var(--ink);
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 2.7vw, 34px);
+  font-weight: 900;
+  line-height: 1.36;
+  letter-spacing: -.02em;
+}
+
+.chapter-body > h3:first-child {
+  margin-top: 0;
+}
+
+.sub-no {
+  display: inline-block;
+  margin-right: .55em;
+  color: var(--coral-deep);
+  font-family: var(--font-sans);
+  font-size: .45em;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .02em;
+  vertical-align: .22em;
+}
+
+.chapter-body h4 {
+  margin: 33px 0 11px;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: clamp(18px, 1.8vw, 21px);
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: -.005em;
+}
+
+.chapter-body h4::before {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 10px;
+  background: var(--coral);
+  content: "";
+  transform: translateY(-1px);
+}
+
+.chapter-body ul,
+.chapter-body ol {
+  margin-bottom: 1.4em;
+  padding-left: 1.6em;
+}
+
+.chapter-body li {
+  margin-bottom: .42em;
+  padding-left: .16em;
+}
+
+.chapter-body li::marker {
+  color: var(--coral-deep);
+  font-weight: 700;
+}
+
+.chapter-body li > ul,
+.chapter-body li > ol {
+  margin-top: .4em;
+  margin-bottom: .15em;
+}
+
+.chapter-body li > p:last-child {
+  margin-bottom: 0;
+}
+
+.chapter-body ul ul,
+.chapter-body ol ol {
+  margin-bottom: .2em;
+}
+
+.chapter-body blockquote {
+  max-width: 780px;
+  margin: 24px 0 27px;
+  padding: 6px 0 6px 22px;
+  border-left: 2px solid var(--coral);
+  font-family: var(--font-serif);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.78;
+  letter-spacing: -.005em;
+}
+
+.chapter-body blockquote p {
+  margin-bottom: 0;
+  max-width: none;
+}
+
+.chapter-body .keyquote {
+  max-width: 900px;
+  margin: 40px 0;
+  padding: 27px 0 29px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  font-size: clamp(23px, 2.65vw, 32px);
+  line-height: 1.62;
+}
+
+.chapter-body .keyquote::before {
+  display: block;
+  margin-bottom: 11px;
+  color: var(--coral-deep);
+  content: attr(data-label);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: .18em;
+}
+
+.chapter-body .dialogue {
+  padding: 18px 22px;
+  border: 0;
+  border-left: 3px solid var(--blue);
+  border-radius: 0 2px 2px 0;
+  background: var(--blue-wash);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.95;
+  letter-spacing: 0;
+}
+
+.chapter-body .dialogue .speaker {
+  color: var(--coral-deep);
+  font-weight: 700;
+}
+
+.chapter-body .source-note {
+  max-width: 800px;
+  margin: 24px 0 27px;
+  padding: 14px 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.8;
+  letter-spacing: 0;
+}
+
+.chapter-body .source-note::before {
+  display: block;
+  width: max-content;
+  margin-bottom: 8px;
+  padding: 2px 7px;
+  border: 1px solid var(--line-strong);
+  color: var(--ink-soft);
+  content: attr(data-label);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: .12em;
+}
+
+.chapter-body p.criterion {
+  max-width: 760px;
+  margin: 23px 0 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--ink);
+  background: var(--lime);
+  color: var(--ink);
+  font-size: 15.5px;
+  line-height: 1.8;
+}
+
+.chapter-body p.callout {
+  max-width: 800px;
+  margin: 22px 0;
+  padding: 17px 20px 17px 22px;
+  border: 1px solid var(--ink);
+  border-left: 5px solid var(--coral);
+  background: var(--paper-card);
+  color: var(--ink-soft);
+  font-size: 16px;
+  line-height: 1.86;
+}
+
+.chapter-body p.callout > strong:first-child {
+  color: var(--coral-deep);
+}
+
+.chapter-body p.takeaway {
+  max-width: 800px;
+  margin: 35px 0 11px;
+  padding: 17px 0;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+  line-height: 1.76;
+}
+
+/* ---------- Tables ---------- */
+
+.table-scroll {
+  margin: 26px 0 36px;
+  overflow-x: auto;
+  border-top: 2px solid var(--ink);
+  background: var(--paper-card);
+  scrollbar-color: var(--line-strong) transparent;
+  scrollbar-width: thin;
+}
+
+.table-scroll > table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.table-scroll th,
+.table-scroll td {
+  padding: 14px 16px;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+
+.table-scroll thead th {
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 0;
+  background: var(--ink);
+  color: var(--paper-card);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: .09em;
+  white-space: nowrap;
+}
+
+.table-scroll tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.table-scroll tbody tr:hover {
+  background: rgba(225, 242, 132, .24);
+}
+
+.table-scroll td {
+  color: var(--ink-soft);
+}
+
+.table-scroll td:first-child {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.table-scroll td strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.cell-value {
+  min-width: 0;
+}
+
+.table-scroll .summary-table {
+  min-width: 640px;
+}
+
+.table-scroll .summary-table td:first-child {
+  font-family: var(--font-serif);
+  font-size: 19px;
+  font-weight: 900;
+  white-space: nowrap;
+}
+
+.table-scroll .preference-table {
+  min-width: 610px;
+}
+
+.table-scroll .channels-table {
+  min-width: 850px;
+}
+
+.table-scroll .sentence-table {
+  min-width: 680px;
+}
+
+.table-scroll .schedule-table {
+  min-width: 600px;
+}
+
+.table-scroll .record-table {
+  min-width: 850px;
+}
+
+.table-scroll .record-table tbody td {
+  padding-top: 23px;
+  padding-bottom: 23px;
+}
+
+.table-scroll .record-table td.is-empty .cell-value {
+  display: block;
+  min-height: 1.5em;
+  border-bottom: 1px dashed var(--line-strong);
+}
+
+.table-scroll .refs-table {
+  min-width: 590px;
+}
+
+.table-scroll .refs-table td:first-child {
+  font-weight: 600;
+}
+
+.refs-table time {
+  color: var(--ink-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.ref-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 11px;
+  border: 1px solid var(--ink);
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper-card);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.55;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color .16s ease, color .16s ease;
+}
+
+.ref-link:hover {
+  background: var(--coral);
+  color: var(--ink);
+}
+
+/* ---------- Four practices ---------- */
+
+.drill-dashboard {
+  max-width: 900px;
+  margin: 30px 0 4px;
+  padding: 16px 18px 0;
+  border: 1px solid var(--ink);
+  background: var(--paper-card);
+}
+
+.drill-dashboard-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.dashboard-label {
+  color: var(--ink-soft);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: .15em;
+}
+
+.drill-tally {
+  color: var(--ink-soft);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.drill-tally strong {
+  color: var(--ink);
+  font-family: var(--font-num);
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.drill-jump {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.drill-jump a {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 12px 12px 14px 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.drill-jump a + a {
+  padding-left: 14px;
+  border-left: 1px solid var(--line);
+}
+
+.drill-jump a:hover .jump-name {
+  text-decoration: underline;
+  text-decoration-color: var(--coral);
+  text-underline-offset: .22em;
+}
+
+.jump-no {
+  width: max-content;
+  color: var(--coral-deep);
+  font-family: var(--font-num);
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+}
+
+.jump-name {
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.drill-jump a.is-drill-done .jump-no {
+  padding: 0 5px;
+  background: var(--coral);
+  color: var(--ink);
+}
+
+.drill {
+  position: relative;
+  margin-top: 43px;
+  margin-bottom: 17px;
+  padding: 29px 0 3px 28px;
+  border-left: 3px solid var(--coral);
+}
+
+.drill-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 17px;
+}
+
+.drill h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(25px, 2.7vw, 35px);
+  font-weight: 900;
+  line-height: 1.36;
+  letter-spacing: -.02em;
+}
+
+.drill-badge {
+  display: inline-block;
+  flex: none;
+  padding: 4px 9px 3px;
+  border-radius: 2px;
+  background: var(--ink);
+  color: var(--paper-card);
+  font-family: var(--font-sans);
+  font-size: 11.5px;
+  font-weight: 700;
+  line-height: 1.6;
+  letter-spacing: .08em;
+  white-space: nowrap;
+}
+
+.drill-name {
+  display: inline;
+}
+
+.drill-done {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 7px;
+  margin-top: .3em;
+  padding: 7px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink-soft);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, border-color .18s ease;
+}
+
+.drill-done:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.done-mark {
+  position: relative;
+  display: block;
+  width: 13px;
+  height: 13px;
+  border: 1px solid currentColor;
+}
+
+.done-mark::after {
+  position: absolute;
+  top: -1px;
+  left: 3px;
+  width: 4px;
+  height: 8px;
+  border-right: 2px solid var(--lime);
+  border-bottom: 2px solid var(--lime);
+  content: "";
+  opacity: 0;
+  transform: rotate(40deg);
+}
+
+.drill-done[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper-card);
+}
+
+.drill-done[aria-pressed="true"] .done-mark::after {
+  opacity: 1;
+}
+
+.drill > p,
+.drill > ul,
+.drill > ol {
+  max-width: 730px;
+}
+
+.drill > .table-scroll {
+  max-width: 900px;
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+  margin-top: 40px;
+  background: var(--dark);
+  color: var(--paper);
+}
+
+.footer-inner {
+  padding-top: clamp(58px, 6.5vw, 82px);
+  padding-bottom: 43px;
+}
+
+.footer-quote {
+  max-width: 900px;
+  margin: 0 0 49px;
+  color: var(--paper-card);
+  font-family: var(--font-serif);
+  font-size: clamp(42px, 6vw, 82px);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: -.04em;
+}
+
+.footer-quote em {
+  color: var(--lime);
+  font-style: normal;
+}
+
+.footer-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 22px;
+  padding-top: 21px;
+  border-top: 1px solid rgba(255, 255, 255, .22);
+}
+
+.footer-book {
+  margin: 0;
+  color: rgba(255, 254, 249, .76);
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.footer-book strong {
+  color: var(--paper-card);
+  font-family: var(--font-serif);
+  font-size: 21px;
+}
+
+.footer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.footer-button {
+  padding: 8px 14px;
+  border: 1px solid rgba(255, 255, 255, .36);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--paper-card);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease;
+}
+
+.footer-button:hover {
+  background: var(--lime);
+  color: var(--ink);
+}
+
+.footer-fine {
+  max-width: 760px;
+  margin: 0;
+  color: rgba(255, 254, 249, .55);
+  font-size: 12px;
+  line-height: 1.85;
+}
+
+.backtop {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 45;
+  display: grid;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  place-items: center;
+  border: 1px solid var(--ink);
+  border-radius: 50%;
+  background: var(--paper-card);
+  box-shadow: 4px 4px 0 var(--ink);
+  color: var(--ink);
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  visibility: hidden;
+  transition: opacity .2s ease, transform .2s ease, visibility .2s ease, background-color .16s ease;
+}
+
+.backtop.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.backtop:hover {
+  background: var(--lime);
+}
+
+.backtop svg {
+  width: 20px;
+  height: 20px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 27px;
+  z-index: 120;
+  max-width: calc(100vw - 32px);
+  padding: 11px 18px;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: var(--paper-card);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 12px);
+  transition: opacity .2s ease, transform .2s ease;
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1320px) {
+  .sidebar {
+    width: min(320px, 86vw);
+    padding: 27px 23px 22px 27px;
+    box-shadow: 18px 0 50px rgba(9, 27, 18, .2);
+    transform: translateX(-105%);
+    transition: transform .28s var(--ease);
+  }
+
+  body.nav-open .sidebar {
+    transform: translateX(0);
+  }
+
+  .side-close {
+    display: grid;
+  }
+
+  .nav-scrim {
+    display: block;
+  }
+
+  body.nav-open .nav-scrim {
+    opacity: 1;
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .page {
+    margin-left: 0;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 1321px) {
+  .nav-scrim {
+    display: none;
+  }
+}
+
+@media (max-width: 940px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    row-gap: 51px;
+    padding-top: clamp(39px, 6vw, 56px);
+    padding-bottom: 62px;
+  }
+
+  .hero-copy {
+    max-width: 730px;
+  }
+
+  .hero h1 {
+    font-size: clamp(62px, 14vw, 105px);
+  }
+
+  .hero-visual {
+    width: min(100%, 490px);
+    margin-inline: auto;
+    padding-top: 13px;
+  }
+
+  .pair-caption {
+    margin-top: 31px;
+    margin-bottom: 4px;
+  }
+}
+
+@media (max-width: 940px) {
+  .scope-note {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+    padding-top: 18px;
+    padding-bottom: 19px;
+    font-size: 13.5px;
+  }
+
+  .scope-tag {
+    padding-top: 0;
+  }
+
+  .chapter {
+    --chapter-pt: 58px;
+    padding-top: 58px;
+    padding-bottom: 17px;
+  }
+
+  .chapter-head {
+    grid-template-columns: 54px minmax(0, 1fr);
+    column-gap: 12px;
+    margin-bottom: 29px;
+    padding-top: 18px;
+  }
+
+  .chapter-num {
+    font-size: 50px;
+  }
+
+  .chapter-num--word {
+    font-size: 39px;
+  }
+
+  .chapter-title {
+    font-size: clamp(29px, 7.5vw, 42px);
+    line-height: 1.2;
+  }
+
+  .chapter-aside {
+    margin-top: 9px;
+    font-size: 12px;
+  }
+
+  .chapter-body > p:first-child {
+    font-size: 19px;
+  }
+
+  .chapter-body h3 {
+    margin-top: 35px;
+    font-size: 26px;
+  }
+
+  .chapter-body blockquote {
+    padding-left: 17px;
+    font-size: 19px;
+  }
+
+  .chapter-body .keyquote {
+    margin: 31px 0;
+    padding-top: 21px;
+    padding-bottom: 23px;
+    font-size: 23px;
+  }
+
+  .chapter-body .dialogue {
+    padding: 15px 16px;
+    font-size: 15px;
+    line-height: 1.9;
+  }
+
+  .chapter-body p.callout {
+    padding: 15px 16px;
+    font-size: 15.5px;
+  }
+
+  .chapter-body p.criterion {
+    padding: 12px 14px;
+    font-size: 14.5px;
+  }
+
+  .chapter-body p.takeaway {
+    font-size: 17px;
+  }
+
+  .drill-dashboard {
+    margin-top: 25px;
+    padding: 14px 15px 0;
+  }
+
+  .drill-jump {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .drill-jump a {
+    padding-top: 10px;
+    padding-bottom: 11px;
+  }
+
+  .drill-jump a:nth-child(3) {
+    padding-left: 0;
+    border-top: 1px solid var(--line);
+    border-left: 0;
+  }
+
+  .drill-jump a:nth-child(4) {
+    border-top: 1px solid var(--line);
+  }
+
+  .drill {
+    margin-top: 36px;
+    padding: 24px 0 1px 18px;
+  }
+
+  .drill-head {
+    flex-direction: column;
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+
+  .drill h3 {
+    font-size: clamp(24px, 6.4vw, 31px);
+  }
+
+  .drill-done {
+    margin-top: 0;
+  }
+
+  /* Readable stacked tables on narrow screens. */
+  .table-scroll {
+    overflow: visible;
+    margin: 22px 0 29px;
+    border-bottom: 1px solid var(--line);
+    background: transparent;
+  }
+
+  .table-scroll > table {
+    display: block;
+    width: 100%;
+    min-width: 0 !important;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+
+  .table-scroll thead {
+    display: none;
+  }
+
+  .table-scroll tbody {
+    display: block;
+  }
+
+  .table-scroll tbody tr {
+    display: block;
+    padding: 15px 0 16px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .table-scroll tbody tr:first-child {
+    border-top: 1px solid var(--line);
+  }
+
+  .table-scroll tbody tr:hover {
+    background: transparent;
+  }
+
+  .table-scroll td {
+    display: grid;
+    grid-template-columns: minmax(78px, 26%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 5px 0;
+    border: 0;
+    color: var(--ink-soft);
+    font-size: 15px;
+  }
+
+  .table-scroll td::before {
+    display: block;
+    padding-top: .2em;
+    color: var(--ink-soft);
+    content: attr(data-label);
+    font-family: var(--font-sans);
+    font-size: 10.5px;
+    font-weight: 700;
+    line-height: 1.9;
+    letter-spacing: .02em;
+  }
+
+  .table-scroll td:first-child {
+    display: block;
+    padding: 0 0 6px;
+    color: var(--ink);
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.55;
+  }
+
+  .table-scroll td:first-child::before {
+    content: none;
+  }
+
+  .table-scroll .summary-table td:first-child {
+    font-size: 20px;
+  }
+
+  .table-scroll .record-table td {
+    display: grid;
+    grid-template-columns: minmax(102px, 35%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 5px 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .table-scroll .record-table td:first-child {
+    display: grid;
+    grid-template-columns: minmax(102px, 35%) minmax(0, 1fr);
+    gap: 12px;
+    padding: 5px 0;
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  .table-scroll .record-table td:first-child::before {
+    content: attr(data-label);
+  }
+
+  .table-scroll .record-table td.is-empty .cell-value {
+    display: block;
+    height: 1.5em;
+    border-bottom: 1px dashed var(--line-strong);
+  }
+
+  .table-scroll .refs-table td:last-child {
+    align-items: start;
+  }
+
+  .ref-link {
+    padding: 5px 12px;
+  }
+
+  .site-footer {
+    margin-top: 29px;
+  }
+
+  .footer-inner {
+    padding-top: 49px;
+    padding-bottom: 34px;
+  }
+
+  .footer-quote {
+    margin-bottom: 37px;
+    font-size: clamp(39px, 10.5vw, 59px);
+  }
+
+  .footer-row {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 18px;
+  }
+}
+
+@media (max-width: 600px) {
+  .topbar-inner {
+    height: 57px;
+    gap: 9px;
+  }
+
+  .topbar {
+    background: rgba(243, 244, 237, .94);
+  }
+
+  .menu-button {
+    padding: 6px 8px 6px 4px;
+  }
+
+  .now-reading {
+    gap: 0;
+  }
+
+  .now-prefix {
+    display: none;
+  }
+
+  .now-reading strong {
+    font-size: 12px;
+  }
+
+  .top-action {
+    display: grid;
+    width: 40px;
+    height: 42px;
+    padding: 0;
+    place-items: center;
+  }
+
+  .top-action span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+
+  .hero {
+    row-gap: 42px;
+    padding-top: 38px;
+    padding-bottom: 48px;
+  }
+
+  .hero-kicker {
+    margin-bottom: 17px;
+    font-size: 11px;
+  }
+
+  .hero h1 {
+    margin-bottom: 12px;
+    font-size: clamp(60px, 17vw, 100px);
+  }
+
+  .hero-deck {
+    margin-bottom: 15px;
+    font-size: 24px;
+  }
+
+  .hero-lead {
+    margin-bottom: 22px;
+    font-size: 15.5px;
+    line-height: 1.82;
+  }
+
+  .hero-actions {
+    margin-bottom: 27px;
+    gap: 8px 16px;
+  }
+
+  .button {
+    min-height: 44px;
+    font-size: 13.5px;
+  }
+
+  .button--primary {
+    padding: 11px 17px;
+  }
+
+  .hero-facts {
+    gap: 11px 20px;
+    padding-top: 13px;
+  }
+
+  .hero-facts dd {
+    font-size: 14.5px;
+  }
+
+  .hero-visual {
+    width: 100%;
+    max-width: 440px;
+    padding: 5px 0 0;
+  }
+
+  .hero-visual::before {
+    top: -4px;
+    right: -8px;
+    width: min(64%, 240px);
+  }
+
+  .pair-cards {
+    gap: 11px;
+  }
+
+  .pair-card {
+    width: calc(50% - 5.5px);
+    min-height: 225px;
+    padding: 15px 13px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+
+  .pair-card--struct {
+    margin-top: 18px;
+    box-shadow: 5px 5px 0 var(--coral);
+  }
+
+  .pair-label {
+    gap: 6px;
+    font-size: 11px;
+  }
+
+  .pair-marker {
+    width: 6px;
+    height: 6px;
+  }
+
+  .pair-big {
+    padding: 21px 0 17px;
+    font-size: clamp(32px, 9.4vw, 46px);
+  }
+
+  .pair-key {
+    padding-top: 8px;
+    font-size: 10px;
+    letter-spacing: .02em;
+  }
+
+  .pair-caption {
+    margin-top: 25px;
+    font-size: 12px;
+    text-align: left;
+  }
+
+  .chapter {
+    --chapter-pt: 48px;
+    padding-top: 48px;
+  }
+
+  .chapter-head {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 10px;
+    margin-bottom: 24px;
+    padding-top: 15px;
+  }
+
+  .chapter-num {
+    font-size: 41px;
+  }
+
+  .chapter-num--word {
+    font-size: 32px;
+  }
+
+  .chapter-title {
+    font-size: clamp(27px, 8.1vw, 36px);
+  }
+
+  .chapter-body > p:first-child {
+    font-size: 18px;
+    line-height: 1.8;
+  }
+
+  .chapter-body h3 {
+    font-size: 24px;
+  }
+
+  .chapter-body h4 {
+    font-size: 17px;
+  }
+
+  .chapter-body ul,
+  .chapter-body ol {
+    padding-left: 1.35em;
+  }
+
+  .chapter-body blockquote {
+    margin-top: 20px;
+    margin-bottom: 22px;
+    padding-left: 14px;
+    font-size: 18px;
+  }
+
+  .chapter-body .keyquote {
+    margin: 28px 0;
+    padding-top: 18px;
+    padding-bottom: 19px;
+    font-size: 21px;
+    line-height: 1.67;
+  }
+
+  .chapter-body .dialogue {
+    padding: 13px 13px 14px;
+    font-size: 14.5px;
+  }
+
+  .drill {
+    margin-top: 31px;
+    padding-left: 14px;
+  }
+
+  .drill h3 {
+    gap: 5px 9px;
+    font-size: clamp(23px, 6.8vw, 29px);
+  }
+
+  .drill-badge {
+    font-size: 10.5px;
+    padding: 3px 7px 2px;
+  }
+
+  .table-scroll td {
+    grid-template-columns: minmax(72px, 27%) minmax(0, 1fr);
+    gap: 10px;
+    font-size: 14.5px;
+  }
+
+  .table-scroll .record-table td,
+  .table-scroll .record-table td:first-child {
+    grid-template-columns: minmax(88px, 35%) minmax(0, 1fr);
+    font-size: 14px;
+    gap: 10px;
+  }
+
+  .footer-book strong {
+    font-size: 19px;
+  }
+
+  .backtop {
+    right: 16px;
+    bottom: 16px;
+    width: 42px;
+    height: 42px;
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  .toast {
+    bottom: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+
+  .hero-copy,
+  .hero-visual {
+    animation: none !important;
+  }
+}
+
+/* ---------- Print / Save as PDF ---------- */
+
+@media print {
+  @page {
+    size: A4;
+    margin: 15mm 14mm;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 10.2pt;
+    line-height: 1.68;
+  }
+
+  .sidebar,
+  .topbar,
+  .reading-progress,
+  .nav-scrim,
+  .backtop,
+  .toast,
+  .drill-dashboard,
+  .drill-done,
+  .footer-actions,
+  .skip-link {
+    display: none !important;
+  }
+
+  .page {
+    margin-left: 0 !important;
+  }
+
+  .hero,
+  .scope-note,
+  .chapter,
+  .footer-inner {
+    width: auto !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+    padding-inline: 0 !important;
+  }
+
+  .hero {
+    display: block;
+    min-height: 0;
+    padding-top: 0 !important;
+    padding-bottom: 8mm !important;
+    border-bottom: 2px solid #000;
+  }
+
+  .hero-copy {
+    max-width: 172mm;
+  }
+
+  .hero h1 {
+    margin-bottom: 3mm;
+    color: #000 !important;
+    font-size: 43pt;
+    line-height: 1.05;
+  }
+
+  .hero-deck {
+    margin-bottom: 4mm;
+    font-size: 17pt;
+  }
+
+  .hero-lead {
+    margin-bottom: 0;
+    color: #222 !important;
+    font-size: 10.3pt;
+  }
+
+  .hero-actions,
+  .hero-facts,
+  .hero-visual {
+    display: none !important;
+  }
+
+  .scope-note {
+    grid-template-columns: 25mm minmax(0, 1fr);
+    gap: 3mm;
+    margin-top: 6mm !important;
+    padding-top: 4mm !important;
+    padding-bottom: 4mm !important;
+    border-color: #888 !important;
+    color: #333 !important;
+    font-size: 8.8pt;
+  }
+
+  .chapter {
+    padding-top: 9mm !important;
+    padding-bottom: 1mm !important;
+  }
+
+  .chapter-head {
+    grid-template-columns: 20mm minmax(0, 1fr);
+    column-gap: 4mm;
+    margin-bottom: 5mm;
+    padding-top: 3.5mm;
+    border-color: #000 !important;
+    break-after: avoid;
+  }
+
+  .chapter-num {
+    color: #333 !important;
+    font-size: 34pt;
+  }
+
+  .chapter-num--word {
+    font-size: 26pt;
+  }
+
+  .chapter-title {
+    color: #000 !important;
+    font-size: 24pt;
+    line-height: 1.15;
+  }
+
+  .chapter-kicker {
+    color: #333 !important;
+  }
+
+  .chapter-aside {
+    margin-top: 1.5mm;
+    color: #333 !important;
+    font-size: 8.8pt;
+  }
+
+  .chapter-body > p:first-child {
+    font-size: 12pt;
+  }
+
+  .chapter-body p,
+  .chapter-body ul,
+  .chapter-body ol {
+    max-width: none;
+  }
+
+  .chapter-body h3 {
+    margin-top: 7mm;
+    font-size: 16pt;
+    break-after: avoid;
+  }
+
+  .chapter-body h4 {
+    margin-top: 5.5mm;
+    font-size: 11.2pt;
+    break-after: avoid;
+  }
+
+  .chapter-body blockquote {
+    max-width: none;
+    font-size: 12pt;
+  }
+
+  .chapter-body .keyquote {
+    margin: 6mm 0;
+    padding: 3.5mm 0;
+    font-size: 16pt;
+  }
+
+  .chapter-body .dialogue {
+    padding: 3mm 4mm;
+    border-left: 1.5pt solid #555 !important;
+    background: #f1f1f1 !important;
+    color: #000 !important;
+    font-size: 9.5pt;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .chapter-body .source-note {
+    max-width: none;
+    font-size: 8.8pt;
+  }
+
+  .chapter-body p.criterion,
+  .chapter-body p.callout {
+    max-width: none;
+    padding: 3mm 4mm;
+    border: 1px solid #555 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 9.5pt;
+    break-inside: avoid;
+  }
+
+  .chapter-body p.takeaway {
+    max-width: none;
+    border-color: #555 !important;
+    font-size: 11pt;
+  }
+
+  .drill {
+    margin-top: 7mm;
+    padding: 4mm 0 0 4.5mm;
+    border-left: 1pt solid #555;
+  }
+
+  .drill-head {
+    display: block;
+    margin-bottom: 3mm;
+  }
+
+  .drill h3 {
+    display: block;
+    margin: 0;
+    font-size: 16pt;
+  }
+
+  .drill-badge {
+    padding: 0 1.5mm;
+    border: 1px solid #444;
+    background: transparent !important;
+    color: #000 !important;
+    font-size: 8pt;
+  }
+
+  .drill-name {
+    display: inline;
+    margin-left: 2mm;
+  }
+
+  .table-scroll {
+    overflow: visible !important;
+    margin: 5mm 0 6mm;
+    border: 1px solid #777;
+    background: #fff;
+  }
+
+  .table-scroll > table {
+    display: table !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse;
+    font-size: 7.9pt !important;
+    line-height: 1.5;
+  }
+
+  .table-scroll thead {
+    position: static !important;
+    display: table-header-group !important;
+    width: auto !important;
+    height: auto !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    clip: auto !important;
+    white-space: normal !important;
+  }
+
+  .table-scroll tbody {
+    display: table-row-group !important;
+  }
+
+  .table-scroll tbody tr {
+    display: table-row !important;
+    padding: 0 !important;
+    border: 0 !important;
+    break-inside: avoid;
+  }
+
+  .table-scroll th,
+  .table-scroll td,
+  .table-scroll .record-table td,
+  .table-scroll .record-table td:first-child {
+    display: table-cell !important;
+    padding: 1.5mm 1.8mm !important;
+    border: 0 !important;
+    border-bottom: .4pt solid #888 !important;
+    color: #000 !important;
+    font-family: inherit !important;
+    font-size: 7.9pt !important;
+    font-weight: 400;
+    line-height: 1.5 !important;
+    vertical-align: top;
+  }
+
+  .table-scroll td:first-child {
+    font-weight: 700;
+  }
+
+  .table-scroll thead th {
+    padding-top: 1.5mm !important;
+    padding-bottom: 1.5mm !important;
+    background: #e8e8e8 !important;
+    color: #000 !important;
+    font-size: 7.5pt !important;
+    font-weight: 700;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+  }
+
+  .table-scroll td::before {
+    display: none !important;
+  }
+
+  .table-scroll .record-table td.is-empty .cell-value {
+    min-height: 0 !important;
+    border-bottom: 0 !important;
+  }
+
+  .table-scroll tbody tr:hover {
+    background: transparent !important;
+  }
+
+  .ref-link {
+    display: inline !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: #000 !important;
+    font-size: 7.9pt !important;
+    font-weight: 400 !important;
+    text-decoration: underline !important;
+    white-space: normal !important;
+  }
+
+  .refs-table .ref-link::after {
+    color: #333;
+    content: " — " attr(href);
+    font-size: 7pt;
+    font-weight: 400;
+    word-break: break-all;
+  }
+
+  .site-footer {
+    margin-top: 4mm !important;
+    border-top: 2px solid #000;
+    background: #fff !important;
+    color: #000 !important;
+    break-inside: avoid;
+  }
+
+  .footer-inner {
+    padding-top: 3mm !important;
+    padding-bottom: 0 !important;
+  }
+
+  .footer-quote {
+    display: none !important;
+  }
+
+  .footer-quote em {
+    color: #000 !important;
+  }
+
+  .footer-row {
+    margin-bottom: 1mm;
+    padding-top: 2mm;
+    border-color: #000;
+  }
+
+  .footer-book,
+  .footer-book strong,
+  .footer-fine {
+    color: #000 !important;
+  }
+
+  .footer-book,
+  .footer-fine {
+    font-size: 7.5pt;
+    line-height: 1.55;
+  }
+
+  a {
+    text-decoration: underline;
+  }
+
+  a[href^="#"] {
+    text-decoration: none;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    box-shadow: none !important;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#overview">跳到正文</a>
+  <div class="reading-progress" aria-hidden="true"><span id="progressBar"></span></div>
+  <div class="nav-scrim" id="navScrim" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="页侧栏">
+    <div class="sidebar-head">
+      <a class="brand" href="#top" aria-label="亲密关系行动笔记，回到开头">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i></span>
+        <span class="brand-copy">
+          <strong>行动笔记</strong>
+          <small>从认识到相处</small>
+        </span>
+      </a>
+      <button class="icon-button side-close" id="navClose" type="button" aria-label="关闭目录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+
+    <nav aria-label="章节目录" class="toc"><p class="toc-label">目录</p><a class="toc-link" data-section-link="overview" href="#overview"><span class="toc-no">00</span><span>一页速览</span></a><a class="toc-link" data-section-link="coordinates" href="#coordinates"><span class="toc-no">01</span><span>先定坐标</span></a><a class="toc-link" data-section-link="funnel" href="#funnel"><span class="toc-no">02</span><span>漏斗：去哪认识</span></a><a class="toc-link" data-section-link="filter" href="#filter"><span class="toc-no">03</span><span>筛子：观察什么</span></a><a class="toc-link" data-section-link="dialogue" href="#dialogue"><span class="toc-no">04</span><span>对话四练</span></a><div aria-label="四项对话练习" class="toc-subnav" role="group"><a class="toc-link toc-link--sub" data-drill-link="1" href="#drill-1"><span>接事实 → 追细节</span></a><a class="toc-link toc-link--sub" data-drill-link="2" href="#drill-2"><span>“故事卡”库</span></a><a class="toc-link toc-link--sub" data-drill-link="3" href="#drill-3"><span>留钩子</span></a><a class="toc-link toc-link--sub" data-drill-link="4" href="#drill-4"><span>说得清楚</span></a></div><a class="toc-link" data-section-link="week" href="#week"><span class="toc-no">05</span><span>一周安排示例</span></a><a class="toc-link" data-section-link="review" href="#review"><span class="toc-no">06</span><span>记录与复盘</span></a><a class="toc-link" data-section-link="boundaries" href="#boundaries"><span class="toc-no">07</span><span>边界与提醒</span></a><a class="toc-link" data-section-link="sources" href="#sources"><span class="toc-no">附</span><span>引用出处</span></a></nav>
+
+    <div class="side-foot">
+      <div class="side-meter">
+        <div class="side-meter-row">
+          <span>四练进度</span>
+          <span><strong data-drill-count>0</strong> / 4</span>
+        </div>
+        <div class="side-segments" aria-hidden="true">
+          <i data-bar="1"></i><i data-bar="2"></i><i data-bar="3"></i><i data-bar="4"></i>
+        </div>
+      </div>
+      <div class="side-meter">
+        <div class="side-meter-row">
+          <span>阅读进度</span>
+          <strong id="readPercent">0%</strong>
+        </div>
+        <div class="side-progress" aria-hidden="true"><i id="sideProgress"></i></div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="topbar-inner">
+        <button class="menu-button" id="menuBtn" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="打开目录" title="打开目录">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+          <span>目录</span>
+        </button>
+        <p class="now-reading">
+          <span class="now-prefix">正在读</span>
+          <strong id="currentLabel">封面</strong>
+        </p>
+        <div class="top-actions">
+          <button class="top-action" type="button" data-share aria-label="分享此页" title="分享此页">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L8 8m4-4l4 4M5 13v6h14v-6"/></svg>
+            <span>分享</span>
+          </button>
+          <button class="top-action" id="printBtn" type="button" aria-label="打印或另存为 PDF" title="打印 / 存为 PDF">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5V9h14v8h-2M7 14h10v6H7z"/></svg>
+            <span>打印 / 存为 PDF</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="content">
+      <section class="hero" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="hero-kicker"><span class="kicker-bar" aria-hidden="true"></span>亲密关系行动笔记</p>
+          <h1 id="hero-title">从认识，<br>到<span class="hero-emphasis">相处</span><span class="hero-period">。</span></h1>
+          <p class="hero-deck">一份可执行的行动笔记</p>
+          <p class="hero-lead">偏好决定要不要开始，结构决定能走多远。<br>把“感觉”换成可观察的行为，把“聊不下去”拆成四项能练的动作。</p>
+          <div class="hero-actions">
+            <a class="button button--primary" href="#overview">先看一页速览</a>
+            <a class="button button--text" href="#dialogue">去练四项基本功</a>
+          </div>
+          <dl class="hero-facts" aria-label="内容概况">
+            <div><dt>章节</dt><dd>7 篇 + 附录</dd></div>
+            <div><dt>练习</dt><dd>4 项对话基本功</dd></div>
+            <div><dt>阅读</dt><dd>约 25 分钟</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" role="group" aria-label="这份笔记的两层判断">
+          <div class="pair-cards">
+            <div class="pair-card pair-card--pref">
+              <span class="pair-label"><span class="pair-marker" aria-hidden="true"></span>偏好层</span>
+              <strong class="pair-big">要不要<br>开始</strong>
+              <span class="pair-key">吸引 · 口味 · 自由</span>
+            </div>
+            <div class="pair-card pair-card--struct">
+              <span class="pair-label"><span class="pair-marker" aria-hidden="true"></span>结构层</span>
+              <strong class="pair-big">能走<br>多远</strong>
+              <span class="pair-key">行为 · 边界 · 复盘</span>
+            </div>
+          </div>
+          <p class="pair-caption">不是二选一：<strong>两栏都过</strong>，才值得往下走。</p>
+        </div>
+      </section>
+
+      <aside class="scope-note" aria-label="阅读说明">
+        <span class="scope-tag">读前说明</span>
+        <div class="scope-copy"><p>整理自本次对话。文中带日期的引用来自墨苍离的公开知乎回答，用于核对原意；其余为语料框架上的整理与推演，不构成"标准答案"。</p><p>适用对象：单身、想认真进入一段长期关系的男性读者。性别镜像同样可参考。</p></div>
+      </aside>
+
+      <section aria-labelledby="overview-title" class="chapter chapter--overview" data-short="一页速览" id="overview" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">00</span><h2 class="chapter-title" id="overview-title"><span class="chapter-focus">一页速览</span></h2></div>
+<div class="chapter-body"><div aria-label="一页速览：阶段、核心动作与关键问题（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="summary-table"><caption class="visually-hidden">一页速览：阶段、核心动作与关键问题</caption>
+<thead>
+<tr>
+<th scope="col">阶段</th>
+<th scope="col">核心动作</th>
+<th scope="col">关键问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="阶段"><span class="cell-value">认识之前</span></td>
+<td data-label="核心动作"><span class="cell-value">分清<strong>偏好层</strong>与<strong>结构层</strong></span></td>
+<td data-label="关键问题"><span class="cell-value">我喜欢的 vs 长期相处会怎样的</span></td>
+</tr>
+<tr>
+<td data-label="阶段"><span class="cell-value">扩大漏斗</span></td>
+<td data-label="核心动作"><span class="cell-value">三类渠道 + 固定场景 + 低成本邀约</span></td>
+<td data-label="关键问题"><span class="cell-value">我每周能新增几个“能正常聊天”的人</span></td>
+</tr>
+<tr>
+<td data-label="阶段"><span class="cell-value">筛选</span></td>
+<td data-label="核心动作"><span class="cell-value">看行为、看冲突后、看注意力账</span></td>
+<td data-label="关键问题"><span class="cell-value">扰动之后这个系统是收敛还是发散</span></td>
+</tr>
+<tr>
+<td data-label="阶段"><span class="cell-value">对话</span></td>
+<td data-label="核心动作"><span class="cell-value">四个练习：接与接话、故事卡、留钩子、说得清楚</span></td>
+<td data-label="关键问题"><span class="cell-value">对方有没有多说、有没有反问我</span></td>
+</tr>
+<tr>
+<td data-label="阶段"><span class="cell-value">推进</span></td>
+<td data-label="核心动作"><span class="cell-value">小步、可退、设上限</span></td>
+<td data-label="关键问题"><span class="cell-value">被拒绝时我是否体面退场</span></td>
+</tr>
+<tr>
+<td data-label="阶段"><span class="cell-value">复盘</span></td>
+<td data-label="核心动作"><span class="cell-value">记录、归类、看转化率</span></td>
+<td data-label="关键问题"><span class="cell-value">卡在漏斗、对话还是邀约</span></td>
+</tr>
+</tbody>
+</table></div></div></section>
+<section aria-labelledby="coordinates-title" class="chapter chapter--coordinates" data-short="先定坐标：偏好层 vs 结构层" id="coordinates" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">01</span><h2 class="chapter-title" id="coordinates-title"><span class="chapter-kicker">先定坐标：</span><span class="chapter-focus">偏好层 vs 结构层</span></h2></div>
+<div class="chapter-body"><p>很多人把两套判断混在一起，这是最贵的错误之一。</p><h3 id="preference-layer">偏好层：回答“我喜不喜欢、想不想靠近”</h3><ul>
+<li>包括颜值、身高、声音、家境、会不会做饭、性格外不外向等。</li>
+<li>是你单方面的<strong>口味</strong>，没有统一标准，也不需要向别人解释。</li>
+<li><strong>偏好是你开始一段关系的正当理由。</strong> 你有权只喜欢某种类型，不必因此觉得浅薄或内疚。</li>
+<li>代价是真实的：偏好越窄，漏斗越小，匹配成本越高。你可以只要顶配，但要接受样本少、等待久。</li>
+<li>偏好是你单方的权利，不是市场承诺。你筛别人，别人也用偏好筛你；被筛掉不代表对方人品有问题。</li>
+<li><strong>“任何类型”不等于“任何行为”</strong>：你可以喜欢脾气急的人，但不能接受他摔东西；可以喜欢腼腆的人，但不能接受冷暴力。底线不能拿“我就喜欢这款”来让渡。</li>
+</ul><h3 id="structure-layer">结构层：回答“长期相处会怎样”</h3><ul>
+<li>情绪怎么调节、出了事怪谁、能不能说“不”、会不会记账、冲突后是收敛还是发散。</li>
+<li>这些有<strong>共性规律</strong>，可观察、可检验，决定这段关系以后是越来越省力，还是持续消耗你。</li>
+</ul><h3 id="why-preference">为什么颜值、家境、做饭被归到偏好层</h3><p>不是“看不起”它们，而是它们作为<strong>预测长期关系好坏</strong>的指标效度很差：</p><div aria-label="颜值、家境、会不会做饭为什么是偏好而非预测指标（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="preference-table"><caption class="visually-hidden">颜值、家境、会不会做饭为什么是偏好而非预测指标</caption>
+<thead>
+<tr>
+<th scope="col">项目</th>
+<th scope="col">为什么是偏好而非预测指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="项目"><span class="cell-value">颜值</span></td>
+<td data-label="为什么是偏好而非预测指标"><span class="cell-value">主观，会变；滤镜也能伪造。“漂亮”和“性格好”被直接称为择偶指标里的噪音（2026-05-21）</span></td>
+</tr>
+<tr>
+<td data-label="项目"><span class="cell-value">家境</span></td>
+<td data-label="为什么是偏好而非预测指标"><span class="cell-value">是对方的存量，不是关系的属性；只有变成“经济是否独立、原生家庭是否越界”时才进入结构层</span></td>
+</tr>
+<tr>
+<td data-label="项目"><span class="cell-value">会不会做饭</span></td>
+<td data-label="为什么是偏好而非预测指标"><span class="cell-value">是技能，能学能外包；属于便利性，不是关系稳定性</span></td>
+</tr>
+</tbody>
+</table></div><h3 id="relationship-of-layers">两者关系</h3><ul>
+<li><strong>偏好决定要不要开始，结构决定能走多远。</strong></li>
+<li>只过偏好层 = 赌博；只过结构层 = 将就，关系空转；两栏都过，才值得往下走。</li>
+</ul><h3 id="common-misuses">四种常见误用</h3><ol>
+<li><strong>把偏好当结构</strong>：“他长得帅 / 家里有钱 / 对我好，所以以后可靠。”——最贵的一类误判。</li>
+<li><strong>把统计信息当个人证据</strong>：“家境不好的人不能嫁。”——用群体均值代替对具体个人的观察。</li>
+<li><strong>把偏好包装成“三观”</strong>：明明是“我不喜欢矮的”，非说“三观不合”。</li>
+<li><strong>反向踩坑</strong>：“结构好就行，感觉无所谓。”——没有偏好，关系只是不讨厌，没有理由存在。</li>
+</ol><h3 id="two-column-practice">一个简单用法</h3><p>拿张纸分两栏：</p><ul>
+<li><strong>左栏：吸引我的偏好</strong>——诚实写，越具体越好。</li>
+<li><strong>右栏：经过观察、证明长期相处会省力的证据</strong>——写具体行为和日期，不写形容词。</li>
+</ul><p>左栏决定要不要约第二次；右栏决定要不要投入更多。</p><blockquote class="keyquote" data-label="一句话">
+<p><strong>偏好是你的自由，结构是你的风控；自由可以任性，风控必须认真。</strong></p>
+</blockquote></div></section>
+<section aria-labelledby="funnel-title" class="chapter chapter--funnel" data-short="漏斗：去哪认识女生" id="funnel" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">02</span><h2 class="chapter-title" id="funnel-title"><span class="chapter-kicker">漏斗：</span><span class="chapter-focus">去哪认识女生</span></h2></div>
+<div class="chapter-body"><p>认识女生不是靠一次搭讪定输赢，而是一个漏斗工程：<strong>扩大接触面 → 低成本短互动 → 筛选加注</strong>。多数人卡住，不是话术差，而是漏斗太窄：只在单次高风险场合出手，一出手就确认“她喜不喜欢我”。</p><h3 id="redefine-knowing"><span class="sub-no">2.1</span>换一个“认识”的定义</h3><p>不是“加到微信”就算认识，而是：</p><blockquote class="note-quote">
+<p>能正常聊几句、知道对方名字和一件具体的事、下次见面不尴尬。</p>
+</blockquote><p>按这个定义，你每周能新增几个？</p><h3 id="three-channels"><span class="sub-no">2.2</span>三类渠道</h3><div aria-label="三类认识渠道：优点、注意点与具体动作（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="channels-table table-wide"><caption class="visually-hidden">三类认识渠道：优点、注意点与具体动作</caption>
+<thead>
+<tr>
+<th scope="col">渠道</th>
+<th scope="col">优点</th>
+<th scope="col">注意点</th>
+<th scope="col">具体动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="渠道"><span class="cell-value"><strong>熟人介绍</strong></span></td>
+<td data-label="优点"><span class="cell-value">质量最高，介绍人已筛过一轮，有信任传递</span></td>
+<td data-label="注意点"><span class="cell-value">很多人不帮你介绍，只是不知道你需要</span></td>
+<td data-label="具体动作"><span class="cell-value">直接跟三五个靠谱的朋友说：“我在找对象，不要求你包办，遇到合适的帮我留意。”顺便给一两个具体偏好</span></td>
+</tr>
+<tr>
+<td data-label="渠道"><span class="cell-value"><strong>有重复互动的共同活动</strong></span></td>
+<td data-label="优点"><span class="cell-value">能连续观察，聊天有现成话题，退出成本低</span></td>
+<td data-label="注意点"><span class="cell-value">挑你确实感兴趣的活动，别纯为找女生去，否则坚持不下去</span></td>
+<td data-label="具体动作"><span class="cell-value">每周固定出现的运动、课程、兴趣社群、志愿活动、行业交流</span></td>
+</tr>
+<tr>
+<td data-label="渠道"><span class="cell-value"><strong>线上 / 相亲</strong></span></td>
+<td data-label="优点"><span class="cell-value">量大，但要筛</span></td>
+<td data-label="注意点"><span class="cell-value">信息量天然少；别在线上一聊一个月，脑补的人和真人往往不是一回事</span></td>
+<td data-label="具体动作"><span class="cell-value">资料别写“爱好旅游美食”这种谁都能写的话，放两三个具体细节；开场白基于对方资料的具体信息，别群发；聊得还行就尽早转成公共场所的一次低成本见面（一杯咖啡）</span></td>
+</tr>
+</tbody>
+</table></div><h3 id="small-talk"><span class="sub-no">2.3</span>日常搭讪</h3><ul>
+<li>只适合自然场景，简短、尊重对方反应、体面结束，不纠缠。</li>
+<li>被拒绝是常态，不构成你价值低；也不该让对方不舒服。</li>
+<li>它是补充渠道，不是唯一渠道。</li>
+</ul><h3 id="invite-and-leave"><span class="sub-no">2.4</span>邀约与退场</h3><ul>
+<li><strong>邀约要具体</strong>：“下周三下班后附近有家店，去不去？”——具体、轻松、可拒绝，比“改天一起吃个饭”更容易答应。</li>
+<li><strong>拒绝就是信息</strong>：不回复、总说忙、说“改天”但不定时间，都是拒绝。礼貌再试一次就够，再纠缠就变成骚扰。</li>
+<li>被拒绝不代表你不行，也不欠对方什么；她只是选了别的可能。</li>
+<li><strong>别把自己放到低位仰望对方，你也在挑人</strong>：她说话有没有意思？守不守时？对服务员什么态度？聊完你是更轻松还是更累？</li>
+</ul><h3 id="self-worth-calibration"><span class="sub-no">2.5</span>如果你卡的是“不敢开口”</h3><p>那是另一道题，叫<strong>自我价值感校准</strong>。不靠想通，靠渐进暴露：先和普通异性正常交流，再逐级提升难度；每一次被正常对待，都是在校准内在的“社会计量器”（2026-02-21）。</p></div></section>
+<section aria-labelledby="filter-title" class="chapter chapter--filter" data-short="筛子：观察什么" id="filter" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">03</span><h2 class="chapter-title" id="filter-title"><span class="chapter-kicker">筛子：</span><span class="chapter-focus">观察什么</span></h2></div>
+<div class="chapter-body"><p>“对我好”“性格好”“感觉对”这些指标，在追求期最容易被表演出来。换成可观察的行为：</p><ol>
+<li><strong>怎么对待无利害关系的人</strong>：服务员、快递员、路上问路的人，没有表演动机。</li>
+<li><strong>归因方式</strong>：讲过去挫折时是复盘自己，还是全推给前任、父母、社会。习惯向外归因的人，未来会归因到离他最近的人身上。</li>
+<li><strong>言行一致性</strong>：记住对方说过的价值观，再看后续行为是否匹配。裂缝越大，越不可预测。</li>
+<li><strong>低资源小场景里的合作</strong>：航班取消、迷路、吃饭踩雷，第一反应是一起解决还是埋怨、甩锅。</li>
+<li><strong>边界是双向的</strong>：说“不”时不内疚，被拒绝时不暴怒。</li>
+<li><strong>与同性的长期朋友关系</strong>：留不住任何同性朋友的人，在长期关系里大概率也出问题。</li>
+<li><strong>态度是否前后一致</strong>：没有谁对谁都天生好，看的是他对服务人员、朋友、家人的方式。</li>
+<li><strong>注意力账</strong>：相处后你是更有精力、更专注，还是被反复拖进猜疑和内耗。</li>
+<li><strong>冲突后多久平复</strong>：半小时沉降，还是冷战一周并开始记账。</li>
+</ol><blockquote class="source-note" data-label="引用说明">
+<p>1-6 来自墨苍离 2026-02-23；7-9 来自其他回答（注意力损益 2026-05-21；扰动后收敛还是发散 2026-07-25；不要用未发生的事考验伴侣 2025-09-24）。<strong>都不看颜值、家境、会不会做饭</strong>——那些属于偏好层。</p>
+</blockquote><p class="callout"><strong>一条否决规则</strong>：这人是不是习惯性打断你的自得其乐——你高兴时泼冷水、扫兴、翻旧账。不是偶尔情绪差，是稳定模式。<strong>观察三次，确认就降权限</strong>（2026-06-07）。</p><p class="callout"><strong>最难的变量</strong>：值得长期绑定的人，关键不是“他对我多好”，而是“他对我的好多大程度依赖我的交换价值”。你顺境、有价值时，两类人表现一模一样；差别只在落魄时出现。在所有样本都来自高位阶段时，这个变量在数据里识别不出来（2026-10-11）。所以追求期的投入浓度不作数，要看小合作、小拒绝、小压力事件里的反应。</p></div></section>
+<section aria-labelledby="dialogue-title" class="chapter chapter--dialogue" data-short="对话四练" id="dialogue" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">04</span><h2 class="chapter-title" id="dialogue-title"><span class="chapter-focus">对话四练</span></h2></div>
+<div class="chapter-body"><p>“聊不下去”先别急着学话术。花十分钟给最近 5 次聊崩对号入座：</p><div aria-label="聊不下去的六种症状、原因与对应练法（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="symptom-table"><caption class="visually-hidden">聊不下去的六种症状、原因与对应练法</caption>
+<thead>
+<tr>
+<th scope="col">症状</th>
+<th scope="col">大概率原因</th>
+<th scope="col">对应练法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="症状"><span class="cell-value">一问一答，像填表</span></td>
+<td data-label="大概率原因"><span class="cell-value">只会用封闭问题推进</span></td>
+<td data-label="对应练法"><span class="cell-value">练“接事实 → 追细节”</span></td>
+</tr>
+<tr>
+<td data-label="症状"><span class="cell-value">说了两句就不知道接什么</span></td>
+<td data-label="大概率原因"><span class="cell-value">平时没有可说的具体素材</span></td>
+<td data-label="对应练法"><span class="cell-value">建“故事卡”</span></td>
+</tr>
+<tr>
+<td data-label="症状"><span class="cell-value">自己讲得挺多，对方逐渐变冷</span></td>
+<td data-label="大概率原因"><span class="cell-value">一次把信息放完，或抢话</span></td>
+<td data-label="对应练法"><span class="cell-value">练“三次内留钩子”</span></td>
+</tr>
+<tr>
+<td data-label="症状"><span class="cell-value">想说的东西到嘴边说不清</span></td>
+<td data-label="大概率原因"><span class="cell-value">编码能力弱，缺结构</span></td>
+<td data-label="对应练法"><span class="cell-value">录语音、写300字</span></td>
+</tr>
+<tr>
+<td data-label="症状"><span class="cell-value">一安静就慌，拼命找问题填</span></td>
+<td data-label="大概率原因"><span class="cell-value">注意力向内，把冷场当失败</span></td>
+<td data-label="对应练法"><span class="cell-value">练“注意力落脚点”</span></td>
+</tr>
+<tr>
+<td data-label="症状"><span class="cell-value">对方从头到尾只回“嗯、哈哈、还好”</span></td>
+<td data-label="大概率原因"><span class="cell-value">对方兴趣低</span></td>
+<td data-label="对应练法"><span class="cell-value">不是话术问题，是筛选信号；礼貌收尾</span></td>
+</tr>
+</tbody>
+</table></div><p>四个练习分别练四块肌肉：<strong>听和接</strong>、<strong>有东西可说</strong>、<strong>给对方入口</strong>、<strong>说得清楚</strong>。可以同时练，每天各 10-15 分钟，互相不冲突。</p><aside aria-label="四项练习进度和快捷入口" class="drill-dashboard"><div class="drill-dashboard-head"><span class="dashboard-label">四项基本功</span><span class="drill-tally"><strong data-drill-count="">0</strong> / 4 已练</span></div><nav aria-label="跳到四项对话练习" class="drill-jump"><a data-drill-link="1" href="#drill-1"><span class="jump-no">01</span><span class="jump-name">接事实 · 追细节</span></a><a data-drill-link="2" href="#drill-2"><span class="jump-no">02</span><span class="jump-name">故事卡库</span></a><a data-drill-link="3" href="#drill-3"><span class="jump-no">03</span><span class="jump-name">留钩子</span></a><a data-drill-link="4" href="#drill-4"><span class="jump-no">04</span><span class="jump-name">说得清楚</span></a></nav></aside>
+<article aria-labelledby="drill-1-title" class="drill" data-drill="1" id="drill-1" tabindex="-1"><header class="drill-head"><h3 id="drill-1-title"><span class="drill-badge">练习一</span><span class="drill-name">接事实 → 追细节 → 自曝一小块</span></h3><button aria-label="把练习一标记为已练" aria-pressed="false" class="drill-done" data-drill="1" type="button"><span aria-hidden="true" class="done-mark"></span><span class="done-text">标记为已练</span></button></header>
+<p><strong>练的是什么</strong>：别人说一句话，你接得住、对方也愿意继续说的能力。不是变得会提问，而是让对方感到“这个人在真听我说”，同时你也出现在对话里。</p><p><strong>三个动作拆开：</strong></p><ol>
+<li><strong>接事实</strong>：从对方的话里挑一个具体名词、动作或情绪词，复述或确认一下。不是“嗯嗯对对”，是“你刚说房东临时涨价？”“你说的是那家要排两小时的店？”作用是证明你在听，同时把话题钉到具体的事上。</li>
+<li><strong>追细节</strong>：沿着这个点问一个开放问题。用“怎么”“哪”“后来呢”“当时什么感觉”，少用“为什么”“是不是”。一次只问一个——连着三个就变成盘问了。</li>
+<li><strong>自曝一小块</strong>：给一段<strong>同量级、相关</strong>的自己经历，一到两句，然后停。比如对方说加班累，你说“我上周也连着加了三天，回家连澡都不想洗”就够了；不要立刻讲到自己住院、被裁、人生低谷——那不是自曝，是抢戏，而且容易交浅言深。</li>
+</ol><p><strong>一段完整的例子：</strong></p><blockquote class="dialogue">
+<p><strong class="speaker">她</strong>：“周末去爬了山，累死了。”<br/><strong class="speaker">你</strong>：“哪座山？”（追细节）<br/><strong class="speaker">她</strong>：“XX山，本来想坐缆车，结果排队太久就爬上去了。”<br/><strong class="speaker">你</strong>：“排队有时候比爬山还折磨人。我上次也是，缆车排了一小时，最后爬上去腿抖了三天。”（接事实＋自曝一小块）<br/><strong class="speaker">你</strong>：“山顶风景值这个累吗？”（留个口子，停住）</p>
+</blockquote><p><strong>常见错误：</strong></p><ul>
+<li><strong>跳过接</strong>：对方说累，你立刻说“我也累，我比你更累，我上周……”——这叫抢话题，不是自曝。</li>
+<li><strong>连环问</strong>：问完哪里，继续问几点，又问和谁——像户口调查。</li>
+<li><strong>自曝过重</strong>：对方只说了一句感冒，你讲了自己住院十天——量级不对，对方反而有压力。</li>
+<li><strong>只接不抛</strong>：对方说完，你“哦挺好的”——对话就停了。</li>
+</ul><p><strong>练法：</strong></p><ul>
+<li>第一周：只在低风险场景（朋友、同事午饭、家人）每天刻意完成一次“三连”，事后在手机记一笔：对方有没有多说、有没有反问你。</li>
+<li>第二周：每天两次，加一个不太熟的人。</li>
+<li>第三周：用在一对一约会或相亲里。</li>
+</ul><p class="criterion"><strong>过关标准</strong>：五分钟对话里，对方能主动说三句以上，并且至少反问你一次；你没有连续问超过两个问题。</p></article><article aria-labelledby="drill-2-title" class="drill" data-drill="2" id="drill-2" tabindex="-1"><header class="drill-head"><h3 id="drill-2-title"><span class="drill-badge">练习二</span><span class="drill-name">“故事卡”库</span></h3><button aria-label="把练习二标记为已练" aria-pressed="false" class="drill-done" data-drill="2" type="button"><span aria-hidden="true" class="done-mark"></span><span class="done-text">标记为已练</span></button></header>
+<p><strong>练的是什么</strong>：没话可说的根源通常不是嘴笨，是<strong>手里没有具体素材</strong>。这个练习让你随时有三五张真实、具体、三十秒能讲完的小故事。</p><p><strong>一张卡的结构</strong>（手机上建个备忘录就够）：</p><ul>
+<li>标题 / 场景：比如“第一次潜水”</li>
+<li>一个具体细节：时间、地点、一个数字、一句原话、一个动作</li>
+<li>一个小反常、意外或笑话</li>
+<li>一个落点：你的感受、结论或改观</li>
+<li>一个出口：对方可以顺着问什么</li>
+</ul><p><strong>六类卡，每类建一两个，凑到十张左右：</strong></p><div aria-label="故事卡的六种类型、例子与作用（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="cards-table"><caption class="visually-hidden">故事卡的六种类型、例子与作用</caption>
+<thead>
+<tr>
+<th scope="col">类型</th>
+<th scope="col">例子</th>
+<th scope="col">作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="类型"><span class="cell-value">小失败 / 尴尬</span></td>
+<td data-label="例子"><span class="cell-value">“照着视频做盐焗鸡，盐放多了，咸到自己笑出声”</span></td>
+<td data-label="作用"><span class="cell-value">最容易拉近距离，显得你不装</span></td>
+</tr>
+<tr>
+<td data-label="类型"><span class="cell-value">小发现</span></td>
+<td data-label="例子"><span class="cell-value">一家没招牌的店、一条没什么人的散步路线、一个省事的小窍门</span></td>
+<td data-label="作用"><span class="cell-value">有具体生活质感</span></td>
+</tr>
+<tr>
+<td data-label="类型"><span class="cell-value">意外 / 转折</span></td>
+<td data-label="例子"><span class="cell-value">本来要干嘛，结果发生了什么</span></td>
+<td data-label="作用"><span class="cell-value">自带钩子</span></td>
+</tr>
+<tr>
+<td data-label="类型"><span class="cell-value">最近改观的一件事</span></td>
+<td data-label="例子"><span class="cell-value">以前怎么想，后来因为什么变了</span></td>
+<td data-label="作用"><span class="cell-value">展示你有在思考</span></td>
+</tr>
+<tr>
+<td data-label="类型"><span class="cell-value">一个爱好里的具体细节</span></td>
+<td data-label="例子"><span class="cell-value">不是“我喜欢潜水”，而是“第一次下水耳压没调好，疼得以为耳朵要废了，被教练拽上来”</span></td>
+<td data-label="作用"><span class="cell-value">避免概括句</span></td>
+</tr>
+<tr>
+<td data-label="类型"><span class="cell-value">家乡 / 童年的小片段</span></td>
+<td data-label="例子"><span class="cell-value">只取轻松、不痛的部分</span></td>
+<td data-label="作用"><span class="cell-value">注意边界：第一次见面不掏创伤、不掏隐私</span></td>
+</tr>
+</tbody>
+</table></div><p><strong>制作流程</strong>：每周日花二十分钟，翻相册、账单、日程、聊天记录，挑三件这周的事，每张卡写五十字以内，然后大声讲一遍，计时三十秒。讲不顺就删：删形容词，留名词、动词、数字。</p><p><strong>用法</strong>：不是背台词。聊天碰到相关话题，从卡里取一张，<strong>只讲一张</strong>，讲完停一下看对方反应。对方接了再展开，不接就自然换话题。</p><p><strong>会过期的卡</strong>：超过一个月不更新，你讲的东西会重复，对方也能听出你在背稿。每周至少换三张。</p><p><strong>几条约束</strong>：不编造经历；不塞炫耀、说教、“我认识某某”；不拿别人的隐私当素材；不在前几次见面就放沉重故事。</p><p class="criterion"><strong>过关标准</strong>：两周后有八到十张卡，每张三十秒内讲完，其中至少三张在真实对话里让对方追问过。</p></article><article aria-labelledby="drill-3-title" class="drill" data-drill="3" id="drill-3" tabindex="-1"><header class="drill-head"><h3 id="drill-3-title"><span class="drill-badge">练习三</span><span class="drill-name">留钩子</span></h3><button aria-label="把练习三标记为已练" aria-pressed="false" class="drill-done" data-drill="3" type="button"><span aria-hidden="true" class="done-mark"></span><span class="done-text">标记为已练</span></button></header>
+<p>“留个钩子”不是话术套路，而是一个很具体的动作：<strong>你说完一段话后，给对方留一个低成本、有具体指向的入口——对方接得住，也可以不接。</strong></p><p>人聊不下去，往往是你给了结论、没给入口：“我周末喜欢做饭”“我是做设计的”“还行吧”——这些是句号，对方想接都不知道从哪接。钩子就是把句号改成逗号，而且逗号后面有一个具体的把手。</p><p>来源是“延迟自我暴露”：别一次把“我很喜欢潜水”的全部经历讲完，先只放一句——“我有个爱好，说出来有点吓人，跟我平时看起来不太搭。”（2026-07-22）</p><h4 id="hook-styles">钩子的四种基本款式</h4><p><strong>1. 细节钩：结论 + 一个具体细节，然后停住</strong></p><blockquote class="dialogue">
+<p><strong class="speaker">普通版</strong>：“我上周末去了趟景德镇。”<br/><strong class="speaker">钩子版</strong>：“我上周末去了趟景德镇，在一个破窑里待了一下午，出来脸都是黑的，手还起了个泡。”</p>
+</blockquote><p>对方能接的点：去景德镇干嘛、为什么在窑里、那泡怎么回事。不用编，只要把真实的细节说出来，别只说概括词。</p><p><strong>2. 反差钩：给一个和日常印象对不上的信息</strong></p><blockquote class="dialogue">
+<p>“我平时看着挺闷的，但每年会去一次音乐节，站最前排的那种。”<br/>
+“我学的是财务，但下班后最喜欢修旧收音机，家里堆了一柜子。”</p>
+</blockquote><p>反差要小、有依据，别用“我这个人很复杂”这种空话。</p><p><strong>3. 选择 / 观点钩：给一个有理由的判断，邀请对方站队或补充</strong></p><blockquote class="dialogue">
+<p>“我最近发现，旅行最好别做攻略，我上次临时去了个地图上都没标的小镇，结果吃到了一碗这辈子忘不掉的面。”<br/>
+“我最近在重看《XX》，十年前觉得它烂，这次居然看哭了，可能是我变了。”</p>
+</blockquote><p>观点钩不是抬杠，是拿一个真实的偏好当桌面，让对方有地方放自己的观点。</p><p><strong>4. 转手钩：讲完自己的一小段，把球传回去</strong></p><blockquote class="dialogue">
+<p>“……我差不多是这样，你呢？你周末一般怎么过？”<br/>
+“……那家店藏在一条特别窄的巷子里，你去过那边吗？”</p>
+</blockquote><p>转手钩最好基于对方刚说过的话，越具体对方越容易接。少用泛泛的“你呢”，换成“你刚说的那个……是怎么发生的？”</p><h4 id="sentence-vs-hook">句号版 vs 钩子版</h4><div aria-label="句号版与钩子版的四组场景对照（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="sentence-table"><caption class="visually-hidden">句号版与钩子版的四组场景对照</caption>
+<thead>
+<tr>
+<th scope="col">场景</th>
+<th scope="col">句号版</th>
+<th scope="col">钩子版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="场景"><span class="cell-value">你做什么的</span></td>
+<td data-label="句号版"><span class="cell-value">“我是做设计的。”</span></td>
+<td data-label="钩子版"><span class="cell-value">“我是做设计的，最近在给一家宠物店改 logo，老板唯一的要求是'要高级，但又要可爱'。”</span></td>
+</tr>
+<tr>
+<td data-label="场景"><span class="cell-value">周末干嘛</span></td>
+<td data-label="句号版"><span class="cell-value">“在家休息。”</span></td>
+<td data-label="钩子版"><span class="cell-value">“本来想躺一天，结果被朋友拉去打球，现在胳膊都抬不起来。”</span></td>
+</tr>
+<tr>
+<td data-label="场景"><span class="cell-value">喜欢吃什么</span></td>
+<td data-label="句号版"><span class="cell-value">“随便，都行。”</span></td>
+<td data-label="钩子版"><span class="cell-value">“我有个固定毛病，每次去面馆都点同一种面，点了三年没换过，老板都认识我了。”</span></td>
+</tr>
+<tr>
+<td data-label="场景"><span class="cell-value">去哪玩</span></td>
+<td data-label="句号版"><span class="cell-value">“去过成都。”</span></td>
+<td data-label="钩子版"><span class="cell-value">“去过一次成都，别的没记住，就记住在一家苍蝇馆子连吃了三天，最后老板问我是不是住附近。”</span></td>
+</tr>
+</tbody>
+</table></div><p>区别不在于话多，而在于每一句都带一个<strong>具体名词、数字或小反常</strong>——对方接起来不费力。</p><h4 id="hook-dialogue">钩子怎么接、怎么收</h4><ul>
+<li>对方追问时，<strong>不要一口气全讲完</strong>。答核心 + 再留一层。
+<blockquote class="dialogue">
+<p><strong class="speaker">对方</strong>：“什么爱好？”<br/><strong class="speaker">你</strong>：“潜水。第一次下去耳压没调好，疼得我以为耳朵要废了，后来被教练拽上来了。”<br/>
+然后停住，看对方是追问“后来呢”还是聊别的。</p>
+</blockquote>
+</li>
+<li>一次对话留一两个就够，不用每句话都吊着。每轮发言控制在三十秒以内。</li>
+<li><strong>不用“你猜”“说出来你可能不信”“我有个秘密”</strong> 这种故弄玄虚的钩子——它们不带具体信息，只会让人觉得油腻或警惕。钩子的信息必须是具体的，只是没一次给完。</li>
+<li>对方不接、只回“哦”或直接换话题，<strong>不再抛第二次</strong>。不接就是信号：这个点没打中，或对方本来兴趣就低。回到当下或干脆收尾。</li>
+<li><strong>钩子必须兑现</strong>。说了“说出来有点吓人”，后面真得有一个完整故事；否则下一次对方不会再追问你任何东西。</li>
+<li>不编经历。你的真实生活里一定能找出具体细节，只是你平时习惯说概括句。</li>
+</ul><h4 id="hook-practice">具体怎么练</h4><ul>
+<li><strong>每日一练（十分钟）</strong>：拿今天发生的三件小事，各写两版——概括版和钩子版。比如“中午吃了面”改成“中午去楼下吃了碗面，老板娘多给了我一勺辣油，辣得我下午开会一直在走神”。写不出来的原因是没观察，不是不会说话。</li>
+<li><strong>三十秒录音</strong>：对着手机录一段三十秒的话，最后一句留一个口子。回放只听两点：有没有一个具体细节？最后一句是在等对方接，还是自己把话说尽了？</li>
+<li><strong>每周三次真实练习</strong>：在低风险场景（同事、兴趣活动里的人、熟一点的店员）至少用一次细节钩和一次转手钩。事后记三行：对方追问了吗？追了几次？话题延伸了几轮？</li>
+<li><strong>反向练习</strong>：平时听别人聊天，记下那些让你特别想追问的句子，抄下来看结构——几乎都带一个具体名词或一个反常。</li>
+</ul><blockquote class="keyquote" data-label="一句话">
+<p>钩子是<strong>把一段真实经历切一小块递出去，另一块留在自己手里</strong>，不是耍花招。目的是让对话有来有回，不是让对方猜你。</p>
+</blockquote></article><article aria-labelledby="drill-4-title" class="drill" data-drill="4" id="drill-4" tabindex="-1"><header class="drill-head"><h3 id="drill-4-title"><span class="drill-badge">练习四</span><span class="drill-name">每天十分钟，“说得清楚”</span></h3><button aria-label="把练习四标记为已练" aria-pressed="false" class="drill-done" data-drill="4" type="button"><span aria-hidden="true" class="done-mark"></span><span class="done-text">标记为已练</span></button></header>
+<p><strong>练的是什么</strong>：把脑子里的意思编码成对方能听懂的话。常见毛病不是没内容，而是想说的很多，出口绕成一团，别人不知道你的重点。墨苍离在讲表达的回答里把这过程叫“编码和解码”，并给了几个方向：结构化、概念精准、关联对方、书面切入（2026-02-28）。</p><p><strong>动作 A：每天写三百字（10分钟）</strong></p><p>任选今天的一件事，按“一句话结论 → 两三句原因或经过 → 一个具体细节”写。写完改三遍：</p><ol>
+<li>删掉“就是、然后、特别、其实、反正”这类填充词；</li>
+<li>把形容词换成具体证据：不是“挺好吃的”，是“汤很稠，胡椒味冲，喝完出了一身汗”；</li>
+<li>大声读一遍，拗口的地方重写。</li>
+</ol><p><strong>动作 B：每周录三次一分钟语音</strong></p><p>对着手机讲今天的一件事或一个观点。要求：第一句就亮出结论或钩子；中间只讲两到三点；结尾收住或抛一个问题。回放时只数三样：口头禅次数、重复的词、“然后”出现了几次。第二次录同一件事，试着把时长压缩到四十秒。</p><p><strong>进阶两个小动作：</strong></p><ul>
+<li><strong>开口前停三秒</strong>，在脑子里搭骨架：结论是什么、一个原因或例子是什么。这三秒也顺手用来想“对方到底想听什么”，而不是“我表现得怎么样”。</li>
+<li><strong>把模糊词换精准词</strong>：心里不舒服，具体是被忽视的失落、预期落空的挫败，还是委屈。说出口的是哪一种，对方才知道怎么接。</li>
+<li><strong>关联对方</strong>：说话前想一句“这跟对方有什么关系、对方懂哪个词”——用对方已有的认知去挂新信息，对方理解成本最低（关联准则）。</li>
+</ul><p><strong>常见错误</strong>：练成写作文、堆比喻和文采；想一口气讲全所有背景；只写不说或只说不读；练了两周没见效就放弃——表达的变化通常要一两个月才在别人嘴里听出来。</p><p class="criterion"><strong>过关标准</strong>：三个月后回听第一天的录音能明显听出区别；朋友或同事有一天主动说“你现在说话比以前清楚多了”。</p></article></div></section>
+<section aria-labelledby="week-title" class="chapter chapter--week" data-short="一周安排示例" id="week" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">05</span><h2 class="chapter-title" id="week-title"><span class="chapter-focus">一周安排示例</span></h2></div>
+<div class="chapter-body"><div aria-label="一周安排示例：时间、做什么与耗时（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="schedule-table"><caption class="visually-hidden">一周安排示例：时间、做什么与耗时</caption>
+<thead>
+<tr>
+<th scope="col">时间</th>
+<th scope="col">做什么</th>
+<th scope="col">耗时</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="时间"><span class="cell-value">周一到周五</span></td>
+<td data-label="做什么"><span class="cell-value">写三百字；在午饭或同事闲聊里做一次“三连”（接事实→追细节→自曝一小块）</span></td>
+<td data-label="耗时"><span class="cell-value">各10分钟</span></td>
+</tr>
+<tr>
+<td data-label="时间"><span class="cell-value">周二、周四、周六</span></td>
+<td data-label="做什么"><span class="cell-value">录一分钟语音并回放</span></td>
+<td data-label="耗时"><span class="cell-value">各5分钟</span></td>
+</tr>
+<tr>
+<td data-label="时间"><span class="cell-value">周日</span></td>
+<td data-label="做什么"><span class="cell-value">翻相册做三张故事卡</span></td>
+<td data-label="耗时"><span class="cell-value">20分钟</span></td>
+</tr>
+<tr>
+<td data-label="时间"><span class="cell-value">每次真实对话后</span></td>
+<td data-label="做什么"><span class="cell-value">记一行：对方追问了吗？我占了多少？</span></td>
+<td data-label="耗时"><span class="cell-value">1分钟</span></td>
+</tr>
+<tr>
+<td data-label="时间"><span class="cell-value">每周一次</span></td>
+<td data-label="做什么"><span class="cell-value">约一个不太熟的人做一件低成本的事（咖啡、散步、看展）</span></td>
+<td data-label="耗时"><span class="cell-value">自定</span></td>
+</tr>
+<tr>
+<td data-label="时间"><span class="cell-value">每两周</span></td>
+<td data-label="做什么"><span class="cell-value">回看漏斗数据：新增互动数、转单独见面数、聊崩原因</span></td>
+<td data-label="耗时"><span class="cell-value">15分钟</span></td>
+</tr>
+</tbody>
+</table></div><p class="takeaway"><strong>最重要的不是练得多，而是每次都用同一个标准回看</strong>：对方有没有多说、有没有反问你。有，说明这块肌肉在长；没有，看是卡在接、在抛，还是在筛人。</p></div></section>
+<section aria-labelledby="review-title" class="chapter chapter--review" data-short="记录与复盘表" id="review" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">06</span><h2 class="chapter-title" id="review-title"><span class="chapter-focus">记录与复盘表</span></h2></div>
+<div class="chapter-body"><h3 id="after-talk">每次对话后（1 分钟）</h3><div aria-label="每次对话后的记录表（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="record-table table-wide"><caption class="visually-hidden">每次对话后的记录表</caption>
+<thead>
+<tr>
+<th scope="col">日期</th>
+<th scope="col">对象</th>
+<th scope="col">我说话占比</th>
+<th scope="col">对方追问次数</th>
+<th scope="col">对方是否反问</th>
+<th scope="col">我讲了几件具体的事</th>
+<th scope="col">下次改一个动作</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="is-empty" data-label="日期"><span class="cell-value"></span></td>
+<td class="is-empty" data-label="对象"><span class="cell-value"></span></td>
+<td class="is-empty" data-label="我说话占比"><span class="cell-value"></span></td>
+<td class="is-empty" data-label="对方追问次数"><span class="cell-value"></span></td>
+<td class="is-empty" data-label="对方是否反问"><span class="cell-value"></span></td>
+<td class="is-empty" data-label="我讲了几件具体的事"><span class="cell-value"></span></td>
+<td class="is-empty" data-label="下次改一个动作"><span class="cell-value"></span></td>
+</tr>
+</tbody>
+</table></div><h3 id="review-book">复盘本</h3><p>把事后别扭的社交场景<strong>原话</strong>记下来，写下下次同类场景要换的动作（2026-07-21）。每周翻一次，看同类错误有没有减少。</p><h3 id="funnel-check">两周一次漏斗检查</h3><ul>
+<li>新增几次“能正常聊几句”的接触？</li>
+<li>几次转入单独见面？</li>
+<li>卡在哪一环：没人可聊（拓宽渠道）→ 聊不下去（练对话）→ 约不出来（改进邀约方式与前期投入）？</li>
+</ul></div></section>
+<section aria-labelledby="boundaries-title" class="chapter chapter--boundaries" data-short="边界与提醒" id="boundaries" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num">07</span><h2 class="chapter-title" id="boundaries-title"><span class="chapter-focus">边界与提醒</span></h2></div>
+<div class="chapter-body"><ul>
+<li><strong>练对话的目标不是变成能说会道、把每场对话撑满</strong>，而是三件事：
+<ol>
+<li>让对方觉得被听懂、舒服；</li>
+<li>你手里有具体、不重复的信息可以给；</li>
+<li>能判断这场该继续还是该收。</li>
+</ol>
+</li>
+<li><strong>不学 PUA 话术，不把对方当猎物。</strong> 钩子、故事卡都是为了让真实交流更顺畅，不是操纵。</li>
+<li><strong>对方有权拒绝</strong>；拒绝通常是筛选信号，不是你继续用力的理由。</li>
+<li>涉及暴力、威胁、经济或人身控制的关系，不适用“观察期”，先保安全并寻求外部支持。</li>
+<li>这些练习是行为训练，不是心理治疗。如果你长期被社交焦虑、自我价值感问题困扰，找靠谱的咨询师比自己硬扛更划算。</li>
+<li>看人这件事，慢就是快。给自己三个月到半年的时间，用同一种方式观察和记录。</li>
+</ul></div></section>
+<section aria-labelledby="sources-title" class="chapter chapter--sources" data-short="引用出处" id="sources" tabindex="-1"><div class="chapter-head"><span aria-hidden="true" class="chapter-num chapter-num--word">附</span><h2 class="chapter-title" id="sources-title"><span class="chapter-kicker">附：</span><span class="chapter-focus">引用出处</span><span class="chapter-aside">（墨苍离公开知乎回答）</span></h2></div>
+<div class="chapter-body"><div aria-label="引用出处：主题、日期与知乎原文（可滚动表格）" class="table-scroll" role="region" tabindex="0"><table class="refs-table"><caption class="visually-hidden">引用出处：主题、日期与知乎原文</caption>
+<thead>
+<tr>
+<th scope="col">主题</th>
+<th scope="col">日期</th>
+<th scope="col">链接</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td data-label="主题"><span class="cell-value">如何短时间内鉴别“好姑娘”（改为评估适配度）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-02-23">2026-02-23</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="如何短时间内鉴别“好姑娘”（改为评估适配度），2026-02-23，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/19817130/answer/2009200086203244798" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/19817130/answer/2009200086203244798">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">娶老婆是要漂亮的还是要性格好的？（注意力损益评估）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-05-21">2026-05-21</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="娶老婆是要漂亮的还是要性格好的？（注意力损益评估），2026-05-21，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/1942475258599830182/answer/2040811465708412957" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/1942475258599830182/answer/2040811465708412957">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">是什么让你选择对方成为你的人生伴侣？（系统收敛/发散）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-07-25">2026-07-25</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="是什么让你选择对方成为你的人生伴侣？（系统收敛/发散），2026-07-25，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/2024554402430682660/answer/2064343382126768927" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/2024554402430682660/answer/2064343382126768927">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">切西瓜和打游戏吵架（打断自得其乐的否决规则）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-06-07">2026-06-07</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="切西瓜和打游戏吵架（打断自得其乐的否决规则），2026-06-07，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/2042401732332934208/answer/2047099586230194688" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/2042401732332934208/answer/2047099586230194688">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">男朋友说穿裙子不要敞开腿坐是“底线”</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2024-05-25">2024-05-25</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="男朋友说穿裙子不要敞开腿坐是“底线”，2024-05-25，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/656637621/answer/3509463715" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/656637621/answer/3509463715">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">女朋友明确说只能同甘不能共苦（别用未发生的事考验伴侣）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2025-09-24">2025-09-24</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="女朋友明确说只能同甘不能共苦（别用未发生的事考验伴侣），2025-09-24，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/1947643126148764337/answer/1954221782987962107" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/1947643126148764337/answer/1954221782987962107">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">为什么我遇到的男生都是想睡我的？（筛选漏斗的形状）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-05-17">2026-05-17</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="为什么我遇到的男生都是想睡我的？（筛选漏斗的形状），2026-05-17，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/669166275/answer/2039420156577850177" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/669166275/answer/2039420156577850177">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">为什么现在男人相亲追女生越来越没有耐心？（过程导向）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-06-29">2026-06-29</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="为什么现在男人相亲追女生越来越没有耐心？（过程导向），2026-06-29，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/2051953193488273822/answer/2054982925582594693" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/2051953193488273822/answer/2054982925582594693">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">为什么现在好多女生都遇不到优质男生？（展示面与包装）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-01-11">2026-01-11</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="为什么现在好多女生都遇不到优质男生？（展示面与包装），2026-01-11，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/632555105/answer/1993717616557200510" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/632555105/answer/1993717616557200510">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">怎么才能在非常漂亮的女生面前不自卑？（社会计量器、注意力外向、渐进暴露）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-02-21">2026-02-21</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="怎么才能在非常漂亮的女生面前不自卑？（社会计量器、注意力外向、渐进暴露），2026-02-21，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/369965572/answer/2008654550257649511" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/369965572/answer/2008654550257649511">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">日常生活中，为什么有些人特别有魅力？（温暖 + 信息量、延迟自我暴露）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-07-22">2026-07-22</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="日常生活中，为什么有些人特别有魅力？（温暖 + 信息量、延迟自我暴露），2026-07-22，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/2063300709316040507/answer/2063330553483547086" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/2063300709316040507/answer/2063330553483547086">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">有什么好的方法可以锻炼自己的表达能力吗？（编码解码、结构化、书面切入）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-02-28">2026-02-28</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="有什么好的方法可以锻炼自己的表达能力吗？（编码解码、结构化、书面切入），2026-02-28，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/1975752142557046758/answer/2011038308386509146" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/1975752142557046758/answer/2011038308386509146">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">如何锻炼自己不怯场的能力？（注意力落脚点）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-08-12">2026-08-12</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="如何锻炼自己不怯场的能力？（注意力落脚点），2026-08-12，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/1997669134322927421/answer/2070887601335284748" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/1997669134322927421/answer/2070887601335284748">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">容易交浅言深、事后后悔？（四种类型）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2023-04-14">2023-04-14</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="容易交浅言深、事后后悔？（四种类型），2023-04-14，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/544977919/answer/2983457445" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/544977919/answer/2983457445">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">突然意识到自己过去很错但无法弥补（慢三秒、信息密度、复盘本）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-07-21">2026-07-21</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="突然意识到自己过去很错但无法弥补（慢三秒、信息密度、复盘本），2026-07-21，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/2058830634362184509/answer/2062880347214311595" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/2058830634362184509/answer/2062880347214311595">打开回答</a></span></td>
+</tr>
+<tr>
+<td data-label="主题"><span class="cell-value">怎样可以识别一个人值不值得深交？（观察等价、交换价值依赖）</span></td>
+<td data-label="日期"><span class="cell-value"><time datetime="2026-10-11">2026-10-11</time></span></td>
+<td data-label="链接"><span class="cell-value"><a aria-label="怎样可以识别一个人值不值得深交？（观察等价、交换价值依赖），2026-10-11，在新窗口打开知乎原文" class="ref-link" href="https://www.zhihu.com/question/1955464596828688913/answer/2092671101134546649" rel="noopener noreferrer" target="_blank" title="https://www.zhihu.com/question/1955464596828688913/answer/2092671101134546649">打开回答</a></span></td>
+</tr>
+</tbody>
+</table></div></div></section>
+
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p class="footer-quote">看人这件事，<em>慢就是快。</em></p>
+        <div class="footer-row">
+          <p class="footer-book"><strong>亲密关系行动笔记</strong><br>从认识到相处：一份可执行的行动笔记</p>
+          <div class="footer-actions">
+            <button class="footer-button" type="button" data-share>分享此页</button>
+            <button class="footer-button" type="button" id="footerTop">回到开头</button>
+          </div>
+        </div>
+        <p class="footer-fine">网页为原笔记的阅读版。文中的引用可回到知乎核对原文；练习勾选只保存在你的浏览器里。</p>
+      </div>
+    </footer>
+  </div>
+
+  <button class="backtop" id="backTop" type="button" aria-label="回到顶部">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5m0 0L6 11m6-6l6 6"/></svg>
+  </button>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+(() => {
+  "use strict";
+
+  const root = document.documentElement;
+  const body = document.body;
+  const sidebar = document.getElementById("sidebar");
+  const menuBtn = document.getElementById("menuBtn");
+  const navClose = document.getElementById("navClose");
+  const navScrim = document.getElementById("navScrim");
+  const desktopQuery = window.matchMedia("(min-width: 1321px)");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let lastFocused = null;
+
+  /* ---------- Mobile table of contents ---------- */
+
+  const navIsOpen = () => body.classList.contains("nav-open");
+
+  function openNav() {
+    if (navIsOpen() || desktopQuery.matches) return;
+    lastFocused = document.activeElement;
+    body.classList.add("nav-open");
+    menuBtn.setAttribute("aria-expanded", "true");
+    sidebar.inert = false;
+    navClose.focus();
+  }
+
+  function closeNav(restoreFocus = true) {
+    if (!navIsOpen()) return;
+    body.classList.remove("nav-open");
+    menuBtn.setAttribute("aria-expanded", "false");
+    sidebar.inert = !desktopQuery.matches;
+    if (restoreFocus && lastFocused && typeof lastFocused.focus === "function") {
+      lastFocused.focus();
+    }
+  }
+
+  menuBtn.addEventListener("click", openNav);
+  navClose.addEventListener("click", () => closeNav());
+  navScrim.addEventListener("click", () => closeNav());
+  sidebar.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="#"]');
+    if (link && navIsOpen()) closeNav(false);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && navIsOpen()) {
+      event.preventDefault();
+      closeNav();
+      return;
+    }
+    if (event.key === "Tab" && navIsOpen()) {
+      const focusables = Array.from(
+        sidebar.querySelectorAll('a[href], button:not([disabled])')
+      ).filter((el) => el.getClientRects().length > 0);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    }
+  });
+
+  function syncSidebarForViewport(event) {
+    if (event.matches) {
+      if (navIsOpen()) closeNav(false);
+      sidebar.inert = false;
+      menuBtn.setAttribute("aria-expanded", "false");
+    } else if (!navIsOpen()) {
+      sidebar.inert = true;
+    }
+  }
+
+  if (typeof desktopQuery.addEventListener === "function") {
+    desktopQuery.addEventListener("change", syncSidebarForViewport);
+  } else {
+    desktopQuery.addListener(syncSidebarForViewport);
+  }
+  sidebar.inert = !desktopQuery.matches;
+
+  /* ---------- Feedback, share, print, back to top ---------- */
+
+  const toastEl = document.getElementById("toast");
+  let toastTimer = null;
+
+  function toast(message) {
+    if (!toastEl) return;
+    toastEl.textContent = message;
+    toastEl.classList.add("is-visible");
+    window.clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("is-visible"), 2600);
+  }
+
+  function legacyCopy(text) {
+    const field = document.createElement("textarea");
+    field.value = text;
+    field.setAttribute("readonly", "");
+    field.style.cssText = "position:fixed;top:0;left:-9999px;opacity:0";
+    document.body.appendChild(field);
+    field.select();
+    let ok = false;
+    try {
+      ok = document.execCommand("copy");
+    } catch (error) {
+      ok = false;
+    }
+    field.remove();
+    return ok;
+  }
+
+  async function sharePage() {
+    let copied = false;
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(window.location.href);
+        copied = true;
+      }
+    } catch (error) {
+      copied = false;
+    }
+    if (!copied) copied = legacyCopy(window.location.href);
+    toast(copied ? "链接已复制" : "请复制地址栏中的链接");
+  }
+
+  document.querySelectorAll("[data-share]").forEach((button) => {
+    button.addEventListener("click", sharePage);
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  function scrollToTop() {
+    window.scrollTo({
+      top: 0,
+      behavior: reduceMotion.matches ? "auto" : "smooth",
+    });
+  }
+
+  const backTop = document.getElementById("backTop");
+  backTop.addEventListener("click", scrollToTop);
+  document.getElementById("footerTop").addEventListener("click", scrollToTop);
+
+  /* ---------- Practice tracker (saved in this browser only) ---------- */
+
+  const DRILL_KEY = "relational-action-notes:drills:v1";
+  const DRILL_IDS = new Set([1, 2, 3, 4]);
+  let doneDrills = new Set();
+
+  function loadDrills() {
+    doneDrills = new Set();
+    try {
+      const stored = window.localStorage.getItem(DRILL_KEY);
+      if (!stored) return;
+      const parsed = JSON.parse(stored);
+      if (!Array.isArray(parsed)) return;
+      parsed.forEach((value) => {
+        const number = Number(value);
+        if (DRILL_IDS.has(number)) doneDrills.add(number);
+      });
+    } catch (error) {
+      doneDrills = new Set();
+    }
+  }
+
+  function saveDrills() {
+    try {
+      window.localStorage.setItem(DRILL_KEY, JSON.stringify(Array.from(doneDrills).sort()));
+    } catch (error) {
+      // The tracker still works for this page view when storage is unavailable.
+    }
+  }
+
+  const drillButtons = Array.from(document.querySelectorAll(".drill-done"));
+
+  function drillLabel(button) {
+    const article = button.closest(".drill");
+    return article ? article.querySelector(".drill-badge")?.textContent || "这项练习" : "这项练习";
+  }
+
+  function renderDrills() {
+    drillButtons.forEach((button) => {
+      const number = Number(button.dataset.drill);
+      const isDone = doneDrills.has(number);
+      button.setAttribute("aria-pressed", String(isDone));
+      button.setAttribute(
+        "aria-label",
+        isDone
+          ? `取消${drillLabel(button)}的已练标记`
+          : `把${drillLabel(button)}标记为已练`
+      );
+      const text = button.querySelector(".done-text");
+      if (text) text.textContent = isDone ? "已练完" : "标记为已练";
+      const article = document.getElementById(`drill-${number}`);
+      if (article) article.classList.toggle("is-done", isDone);
+      document
+        .querySelectorAll(`.toc-link--sub[data-drill-link="${number}"]`)
+        .forEach((link) => link.classList.toggle("is-drill-done", isDone));
+      const jump = document.querySelector(`.drill-jump [data-drill-link="${number}"]`);
+      if (jump) jump.classList.toggle("is-drill-done", isDone);
+      const segment = document.querySelector(`.side-segments [data-bar="${number}"]`);
+      if (segment) segment.classList.toggle("is-done", isDone);
+    });
+    document.querySelectorAll("[data-drill-count]").forEach((node) => {
+      node.textContent = String(doneDrills.size);
+    });
+  }
+
+  drillButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      const number = Number(button.dataset.drill);
+      if (!DRILL_IDS.has(number)) return;
+      const wasDone = doneDrills.has(number);
+      if (wasDone) doneDrills.delete(number);
+      else doneDrills.add(number);
+      saveDrills();
+      renderDrills();
+      toast(wasDone ? `已取消：${drillLabel(button)}` : `已标记：${drillLabel(button)}`);
+    });
+  });
+
+  window.addEventListener("storage", (event) => {
+    if (event.key !== DRILL_KEY) return;
+    loadDrills();
+    renderDrills();
+  });
+
+  loadDrills();
+  renderDrills();
+
+  /* ---------- Reading progress and current chapter ---------- */
+
+  const progressBar = document.getElementById("progressBar");
+  const readPercent = document.getElementById("readPercent");
+  const sideProgress = document.getElementById("sideProgress");
+  const currentLabel = document.getElementById("currentLabel");
+  const sections = Array.from(document.querySelectorAll("section.chapter"));
+  const sectionLinks = Array.from(document.querySelectorAll("[data-section-link]"));
+  const drillLinks = Array.from(document.querySelectorAll(".toc-link--sub[data-drill-link]"));
+  const drillArticles = Array.from(document.querySelectorAll("article.drill"));
+  let currentSectionId = null;
+  let currentDrillId = null;
+  let ticking = false;
+
+  function getActiveSection() {
+    const line = Math.min(160, window.innerHeight * 0.28);
+    let active = null;
+    for (const section of sections) {
+      if (section.getBoundingClientRect().top <= line) active = section;
+      else break;
+    }
+    return active;
+  }
+
+  function updateReading() {
+    const scrollTop = Math.max(0, window.scrollY || window.pageYOffset || 0);
+    const maxScroll = Math.max(0, root.scrollHeight - window.innerHeight);
+    const ratio = maxScroll > 0 ? Math.min(1, Math.max(0, scrollTop / maxScroll)) : 0;
+    const percent = Math.round(ratio * 100);
+
+    progressBar.style.width = `${(ratio * 100).toFixed(2)}%`;
+    sideProgress.style.width = `${percent}%`;
+    readPercent.textContent = `${percent}%`;
+    backTop.classList.toggle("is-visible", scrollTop > 780);
+
+    const activeSection = getActiveSection();
+    const nextSectionId = activeSection ? activeSection.id : null;
+    if (nextSectionId !== currentSectionId) {
+      currentSectionId = nextSectionId;
+      sectionLinks.forEach((link) => {
+        const isActive = link.dataset.sectionLink === currentSectionId;
+        link.classList.toggle("is-active", isActive);
+        if (isActive) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+      currentLabel.textContent = activeSection
+        ? activeSection.dataset.short || activeSection.id
+        : "封面";
+    }
+
+    let nextDrillId = null;
+    if (currentSectionId === "dialogue") {
+      const line = Math.min(210, window.innerHeight * 0.4);
+      for (const article of drillArticles) {
+        if (article.getBoundingClientRect().top <= line) nextDrillId = article.id;
+        else break;
+      }
+    }
+    if (nextDrillId !== currentDrillId) {
+      currentDrillId = nextDrillId;
+      drillLinks.forEach((link) => {
+        const isCurrent = link.dataset.drillLink === nextDrillId?.replace("drill-", "");
+        link.classList.toggle("is-current", Boolean(isCurrent));
+        if (isCurrent) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+  }
+
+  function requestReadingUpdate() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      updateReading();
+      ticking = false;
+    });
+  }
+
+  window.addEventListener("scroll", requestReadingUpdate, { passive: true });
+  window.addEventListener("resize", requestReadingUpdate);
+  window.addEventListener("hashchange", requestReadingUpdate);
+  window.addEventListener("load", requestReadingUpdate);
+  window.requestAnimationFrame(updateReading);
+})();
+
+  </script>
+</body>
+</html>
